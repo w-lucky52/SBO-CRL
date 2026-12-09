@@ -1,0 +1,34 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Datasets
+data/
+datasets/
+CRL_Datasets/
+
+# Embedding files
+*.npy
+*.npz
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Local environments
+.env
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+
+# Keep formal baseline experiment logs
+!experiment_results/baseline/**/*.log
