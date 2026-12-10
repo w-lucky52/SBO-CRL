@@ -376,6 +376,22 @@ class TestHungarianAccEquivalence(unittest.TestCase):
             self.assertAlmostEqual(got, want, places=12)
 
 
+    def test_noncontiguous_true_labels(self):
+        from run_selection_eval import evaluate_clustering
+
+        y_true = np.array([3, 3, 7, 7, 13, 13])
+        y_pred = np.array([1, 1, 2, 2, 0, 0])
+        self.assertAlmostEqual(evaluate_clustering(y_true, y_pred, 3)["acc"], 100.0)
+
+    def test_cards_cli(self):
+        from run_selection_eval import parse_args
+
+        args = parse_args(["--criteria", "number", "suits", "--data-dir", "data/cards"])
+        self.assertEqual(args.criteria, ["number", "suits"])
+        self.assertEqual(args.data_dir, "data/cards")
+        self.assertEqual(parse_args([]).criteria, ["color"])
+
+
 class TestConfigFixes(unittest.TestCase):
     """V1.1 参数与输出修正。"""
 
