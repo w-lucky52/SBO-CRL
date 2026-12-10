@@ -1,0 +1,19 @@
+{
+  "n_original": 318,
+  "exact_dedup_kept": 295,
+  "centered_dedup_tau0.95_kept": 294,
+  "cosine_dedup_tau0.95_kept": 210,
+  "exact_equals_centered": false,
+  "centered_is_subset_of_exact": true,
+  "indices_kept_by_exact_only": [
+    273
+  ],
+  "index_removed_by_centered": [
+    273
+  ],
+  "v1_1_mispaired_comparison": {
+    "methods_compared": "exact_dedup (k=295) vs random control (k=294, matched to centered_dedup)",
+    "problem": "两者保留数量不同（295 vs 294），不能作为同维度对照"
+  },
+  "correction": "本轮补跑 random@295（5 个筛选择子），与 exact_dedup(295) 正确配对"
+}

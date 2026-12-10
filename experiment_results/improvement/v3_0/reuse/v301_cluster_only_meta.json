@@ -1,0 +1,32 @@
+{
+  "details_file": "E:\\WorkProjects\\人工智能\\SBO-CRL\\experiment_results\\improvement\\v2_1\\adaptive_evaluation\\G_diagnostics.json",
+  "mode": "reuse",
+  "data_dir": "E:\\WorkProjects\\人工智能\\SBO-CRL\\Clustering & Few-shot\\data\\clevr4",
+  "cache_hashes_manifest": "E:\\WorkProjects\\人工智能\\SBO-CRL\\experiment_results\\improvement\\v2_1\\validation\\cache_hashes.json",
+  "cache_verification": {
+    "manifest_provided": true,
+    "verified": true,
+    "checked": [
+      "color_image_embedding.npy",
+      "color_common_texts.npy",
+      "color_labels.txt"
+    ],
+    "mismatch": [],
+    "missing_expected": []
+  },
+  "eval_seeds": [
+    0
+  ],
+  "tasks": [
+    "cluster"
+  ],
+  "shots": [
+    1,
+    5,
+    10
+  ],
+  "n_configs": 1,
+  "indices_match_all": true,
+  "elapsed_s": 0.31,
+  "note": "reuse 用保存索引；recompute 用重新生成的索引做评测，并记录是否与保存索引一致"
+}

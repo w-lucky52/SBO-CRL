@@ -1,0 +1,5 @@
+experiment_id,criterion,method,variant,mode,n_original,n_selected,recomputed_n_selected,indices_match,cache_sha256_match,task,shots,eval_seed,status,warning,cluster_n_found,nmi,acc,ari,fm,selection_ms,downstream_ms,note
+fdc3c1ac5b70d2fd,color,adaptive_dedup,q0.90_raw,reuse,108,30,,,,cluster,,0,ok,,10,84.71203063881487,81.35979489127338,76.23488342931383,78.77634358757169,0.0,326.704,
+fdc3c1ac5b70d2fd,color,adaptive_dedup,q0.90_raw,reuse,108,30,,,,fewshot,1,0,ok,,,,57.513544339891645,,,0.0,122.657,
+fdc3c1ac5b70d2fd,color,adaptive_dedup,q0.90_raw,reuse,108,30,,,,fewshot,5,0,ok,,,,86.34672264096938,,,0.0,33.435,
+fdc3c1ac5b70d2fd,color,adaptive_dedup,q0.90_raw,reuse,108,30,,,,fewshot,10,0,ok,,,,91.75534464576742,,,0.0,28.244,

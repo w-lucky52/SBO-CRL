@@ -1,0 +1,65 @@
+{
+  "data_dir": "E:\\WorkProjects\\人工智能\\SBO-CRL\\Clustering & Few-shot\\data\\clevr4",
+  "criteria": [
+    "color"
+  ],
+  "methods": [
+    "off"
+  ],
+  "threshold": null,
+  "keep_count": null,
+  "keep_ratio": null,
+  "selection_seed": 0,
+  "similarity_mode": "raw",
+  "eval_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "shots": [
+    1,
+    5,
+    10
+  ],
+  "details": {
+    "color": {
+      "off": {
+        "summary": {
+          "method": "off",
+          "n_original": 108,
+          "n_selected": 108,
+          "keep_ratio": null,
+          "threshold": null,
+          "keep_count": null,
+          "keep_ratio_input": null,
+          "ratio_rounding": "round_half_up_then_clip_1_n",
+          "selection_seed": 0,
+          "similarity_mode": "raw"
+        },
+        "n_selected": 108,
+        "indices": null,
+        "diagnostics": {
+          "texts_used": "original_tensor",
+          "modification": "none"
+        }
+      }
+    }
+  }
+}

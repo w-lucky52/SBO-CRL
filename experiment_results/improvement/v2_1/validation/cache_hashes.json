@@ -1,0 +1,50 @@
+{
+  "color_image_embedding.npy": {
+    "sha256": "e971b186bce3a148d7ca0fa27d4c4b558c48f410545ecedb7bdcca5edb41bcec",
+    "size": 10783872
+  },
+  "color_common_texts.npy": {
+    "sha256": "0fa082ae516e57a797f1215d987a9317c10fcd81c2e1539148ad623189c7fd05",
+    "size": 110720
+  },
+  "color_labels.txt": {
+    "sha256": "9bce20d9114de77f6bdad959921bb08d175629aef7119fa9c7d747559e9a9e19",
+    "size": 273806
+  },
+  "shape_image_embedding.npy": {
+    "sha256": "e971b186bce3a148d7ca0fa27d4c4b558c48f410545ecedb7bdcca5edb41bcec",
+    "size": 10783872
+  },
+  "shape_common_texts.npy": {
+    "sha256": "a5b52bad6565ca6dd1948335675f2c7aab7bddd36fa00ee02d67d3919fbdb314",
+    "size": 325760
+  },
+  "shape_labels.txt": {
+    "sha256": "937b30ca7ecb3468ae69eacb656cd2ed592143ed6fa91dfd8ceb5a4657593635",
+    "size": 273806
+  },
+  "texture_image_embedding.npy": {
+    "sha256": "e971b186bce3a148d7ca0fa27d4c4b558c48f410545ecedb7bdcca5edb41bcec",
+    "size": 10783872
+  },
+  "texture_common_texts.npy": {
+    "sha256": "556c110b45c023447babc376157b2dc692a5589a869284fc2608cd688ad2b627",
+    "size": 82048
+  },
+  "texture_labels.txt": {
+    "sha256": "47a1c3d9878879a224591fdad843ea298da703a538aaec9e46ddf0b23c9b34c5",
+    "size": 273806
+  },
+  "count_image_embedding.npy": {
+    "sha256": "e971b186bce3a148d7ca0fa27d4c4b558c48f410545ecedb7bdcca5edb41bcec",
+    "size": 10783872
+  },
+  "count_common_texts.npy": {
+    "sha256": "66fca46dd65e5c514d5c80b2abe4190ecf865e7cb3385f77d992020763573b8e",
+    "size": 61568
+  },
+  "count_labels.txt": {
+    "sha256": "8cae82f434d2df3a25e06d21085b391e5013c27110ff401e90bd7a7b7eedf692",
+    "size": 273806
+  }
+}
