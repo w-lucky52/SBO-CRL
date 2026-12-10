@@ -64,7 +64,6 @@ from text_selection import (  # noqa: E402
     select_text_basis,
 )
 
-CRITERIA = ("color", "shape", "texture", "count")
 ORIGIN_METHOD = "clip_origin"  # 不筛选的 512 维原始 CLIP 特征参考线
 
 STATUS_OK = "ok"
@@ -135,7 +134,8 @@ def evaluate_clustering(y_true, y_pred, n_clusters: int) -> Dict[str, float]:
     nmi = normalized_mutual_info_score(y_true, y_pred)
     ari = adjusted_rand_score(y_true, y_pred)
     fm = fowlkes_mallows_score(y_true, y_pred)
-    cm = confusion_matrix(y_true, y_pred, labels=np.arange(n_clusters))
+    _, y_true_mapped = np.unique(y_true, return_inverse=True)
+    cm = confusion_matrix(y_true_mapped, y_pred, labels=np.arange(n_clusters))
     rows, cols = linear_sum_assignment(-cm)
     acc = cm[rows, cols].sum() / float(cm.sum())
     return {"nmi": nmi * 100, "acc": acc * 100, "ari": ari * 100, "fm": fm * 100}
@@ -318,8 +318,10 @@ def env_info() -> Dict:
 # ---------------------------------------------------------------------------
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="selection + CRL downstream evaluation (V1.1)")
-    parser.add_argument("--data-dir", default=os.path.join(ROOT, "data", "clevr4"))
-    parser.add_argument("--criteria", nargs="+", default=["color"], choices=list(CRITERIA))
+    parser.add_argument("--data-dir", default=os.path.join(ROOT, "data", "clevr4"),
+                        help="缓存目录（默认 data/clevr4；Cards 使用 data/cards）")
+    parser.add_argument("--criteria", nargs="+", default=["color"],
+                        help="缓存文件的条件前缀，如 color、number、suits")
     parser.add_argument("--methods", nargs="+", default=["off"], choices=list(METHODS))
     parser.add_argument("--threshold", type=float, default=None,
                         help="余弦阈值 tau ∈ [-1,1]（cosine_dedup / centered_dedup / fixed_rcs）")
