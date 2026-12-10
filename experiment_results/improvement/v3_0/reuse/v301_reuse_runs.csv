@@ -1,0 +1,5 @@
+experiment_id,criterion,method,variant,mode,indices_used,indices_sha256_used,indices_match,recomputed_n_selected,n_original,n_selected,cache_verified,cache_manifest_provided,task,shots,eval_seed,status,warning,cluster_n_found,nmi,acc,ari,fm,selection_ms,downstream_ms,note
+fdc3c1ac5b70d2fd,color,adaptive_dedup,q0.90_raw,reuse,reuse,95ce0b1b4909f6c5bb85ea55fdb889e4a07b32d4a4bfda0e65dee9a249e7511d,,,108,30,True,True,cluster,,0,ok,,10,84.71203063881487,81.35979489127338,76.23488342931383,78.77634358757169,0.0,133.391,
+fdc3c1ac5b70d2fd,color,adaptive_dedup,q0.90_raw,reuse,reuse,95ce0b1b4909f6c5bb85ea55fdb889e4a07b32d4a4bfda0e65dee9a249e7511d,,,108,30,True,True,cluster,,1,ok,,10,80.50046168913022,68.341088215744,65.20613154753126,69.32432085991044,0.0,133.391,
+fdc3c1ac5b70d2fd,color,adaptive_dedup,q0.90_raw,reuse,reuse,95ce0b1b4909f6c5bb85ea55fdb889e4a07b32d4a4bfda0e65dee9a249e7511d,,,108,30,True,True,fewshot,1,0,ok,,,,57.513544339891645,,,0.0,17.112,
+fdc3c1ac5b70d2fd,color,adaptive_dedup,q0.90_raw,reuse,reuse,95ce0b1b4909f6c5bb85ea55fdb889e4a07b32d4a4bfda0e65dee9a249e7511d,,,108,30,True,True,fewshot,1,1,ok,,,,59.73766752209866,,,0.0,17.112,

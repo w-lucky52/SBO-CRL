@@ -1,0 +1,31 @@
+{
+  "env": {
+    "python": "3.13.9",
+    "executable": "D:\\anaconda3\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.15.0+cpu",
+    "torch_cuda_available": false,
+    "torch_num_threads": 1,
+    "scikit_learn": "1.7.2",
+    "scipy": "1.16.3",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "device": "cpu"
+  },
+  "argv": [
+    "--criteria",
+    "texture",
+    "--methods",
+    "off",
+    "--tasks",
+    "cluster",
+    "--num-seeds",
+    "20",
+    "--out-dir",
+    "..\\experiment_results\\improvement\\v1_1\\baseline\\thread_sensitivity",
+    "--tag",
+    "t1"
+  ],
+  "elapsed_s": 6.7
+}

@@ -1,0 +1,2 @@
+experiment_id,criterion,method,variant,mode,indices_used,indices_sha256_used,indices_match,recomputed_n_selected,n_original,n_selected,cache_verified,cache_manifest_provided,task,shots,eval_seed,status,warning,cluster_n_found,nmi,acc,ari,fm,selection_ms,downstream_ms,note
+fdc3c1ac5b70d2fd,color,adaptive_dedup,q0.90_raw,recompute,recompute,95ce0b1b4909f6c5bb85ea55fdb889e4a07b32d4a4bfda0e65dee9a249e7511d,True,30,108,30,True,True,cluster,,0,ok,,10,84.71203063881487,81.35979489127338,76.23488342931383,78.77634358757169,5.754,317.386,

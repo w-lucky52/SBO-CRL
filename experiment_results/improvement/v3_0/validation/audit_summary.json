@@ -1,0 +1,31 @@
+{
+  "G": {
+    "rows": 12962,
+    "unique_run_id": 12344,
+    "duplicate_groups": 618,
+    "extra_rows": 618,
+    "duplicate_metrics_inconsistent": 0,
+    "duplicate_cause": "同一选择被两个配置引用：k 相等的 fixed 与 adaptive/semantic 对照，或 k=1 时两个 fixed 阈值同时退化",
+    "validity": {
+      "ok": 12640,
+      "degenerate_single_cluster": 280,
+      "invalid_norm_config": 42
+    }
+  },
+  "H": {
+    "rows": 4000,
+    "validity": {
+      "ok": 4000
+    }
+  },
+  "expected": {
+    "duplicate_groups": 618,
+    "degenerate_single_cluster": 280,
+    "invalid_norm": 42
+  },
+  "rule": {
+    "pooling": "跨配置汇总时按 run_id 去重；每个配置的明细仍保留在 G_runs.csv",
+    "validity": "ok / degenerate_single_cluster（可执行但表征失效）/ invalid_norm_config（归一化无定义）/ invalid_params / algorithm_error",
+    "no_fake_metrics": "invalid_norm_config 行不填任何指标"
+  }
+}

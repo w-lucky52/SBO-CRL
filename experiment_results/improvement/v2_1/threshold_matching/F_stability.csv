@@ -1,0 +1,13 @@
+similarity_mode,quantile,method,fixed_threshold,keep_ratio_mean,keep_ratio_std_ddof0,keep_ratio_range,keep_ratio_min,keep_ratio_max,match_error,per_criterion
+raw,0.8,adaptive,,0.275476,0.033251,0.084259,0.240741,0.325,,color=0.2407;shape=0.2862;texture=0.3250;count=0.2500
+raw,0.8,fixed,0.914071,0.275146,0.177825,0.464815,0.016667,0.481481,0.00033,color=0.4815;shape=0.3899;texture=0.2125;count=0.0167
+raw,0.9,adaptive,,0.385109,0.076988,0.209722,0.277778,0.4875,,color=0.2778;shape=0.3585;texture=0.4875;count=0.4167
+raw,0.9,fixed,0.927371,0.385002,0.227792,0.612963,0.016667,0.62963,0.000107,color=0.6296;shape=0.4937;texture=0.4000;count=0.0167
+raw,0.98,adaptive,,0.657231,0.071373,0.179874,0.553459,0.733333,,color=0.6296;shape=0.5535;texture=0.7125;count=0.7333
+raw,0.98,fixed,0.960371,0.655861,0.227183,0.557407,0.266667,0.824074,0.001369,color=0.8241;shape=0.7327;texture=0.8000;count=0.2667
+centered,0.8,adaptive,,0.125566,0.059451,0.15283,0.04717,0.2,,color=0.0926;shape=0.0472;texture=0.1625;count=0.2000
+centered,0.8,fixed,0.112704,0.126786,0.037728,0.105818,0.069182,0.175,0.001221,color=0.1296;shape=0.0692;texture=0.1750;count=0.1333
+centered,0.9,adaptive,,0.205665,0.084783,0.226415,0.106918,0.333333,,color=0.1574;shape=0.1069;texture=0.2250;count=0.3333
+centered,0.9,fixed,0.183704,0.205488,0.052909,0.130093,0.157407,0.2875,0.000177,color=0.1574;shape=0.1604;texture=0.2875;count=0.2167
+centered,0.98,adaptive,,0.538194,0.120095,0.3,0.333333,0.633333,,color=0.6111;shape=0.3333;texture=0.5750;count=0.6333
+centered,0.98,fixed,0.421704,0.538229,0.084958,0.221296,0.453704,0.675,3.5e-05,color=0.4537;shape=0.5409;texture=0.6750;count=0.4833

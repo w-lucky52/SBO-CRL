@@ -1,0 +1,2 @@
+criterion,method,task,shots,n_original,n_selected,eval_seed,status,nmi,acc,ari,fm
+color,semantic_repr,cluster,,108,16,0,,88.1653460969241,84.71180324755484,80.95546595533818,83.08811671012701

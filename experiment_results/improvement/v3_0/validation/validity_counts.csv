@@ -1,0 +1,5 @@
+dataset,validity,rows
+G,degenerate_single_cluster,280
+G,invalid_norm_config,42
+G,ok,12640
+H,ok,4000

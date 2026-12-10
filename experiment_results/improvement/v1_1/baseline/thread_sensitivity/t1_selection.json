@@ -1,0 +1,86 @@
+{
+  "env": {
+    "python": "3.13.9",
+    "executable": "D:\\anaconda3\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.15.0+cpu",
+    "torch_cuda_available": false,
+    "torch_num_threads": 1,
+    "scikit_learn": "1.7.2",
+    "scipy": "1.16.3",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "device": "cpu"
+  },
+  "protocol": {
+    "eval_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "selection_seeds": [
+      0
+    ],
+    "shots": [
+      10
+    ],
+    "tasks": [
+      "cluster"
+    ],
+    "threshold": null,
+    "keep_count": null,
+    "keep_ratio": null,
+    "similarity_mode": "raw",
+    "data_dir": "E:\\WorkProjects\\人工智能\\SBO-CRL\\Clustering & Few-shot\\data\\clevr4"
+  },
+  "details": {
+    "texture": {
+      "cache": {
+        "img_cache_dtype": "float16",
+        "text_cache_dtype": "float16"
+      },
+      "selections": {
+        "off": {
+          "experiment_id": "16c035e07412",
+          "summary": {
+            "method": "off",
+            "threshold": null,
+            "keep_count": null,
+            "keep_ratio": 1.0,
+            "keep_ratio_input": null,
+            "ratio_rounding": "round_half_up_then_clip_1_n",
+            "selection_seed": 0,
+            "similarity_mode": "raw",
+            "effective_similarity_mode": null,
+            "n_original": 80,
+            "n_selected": 80
+          },
+          "indices": null,
+          "diagnostics": {
+            "texts_used": "original_tensor",
+            "modification": "none",
+            "effective_similarity_mode": null
+          }
+        }
+      }
+    }
+  }
+}

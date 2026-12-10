@@ -1,0 +1,3 @@
+criterion,method,task,shots,n_original,n_selected,eval_seed,status,nmi,acc,ari,fm
+color,random,cluster,,108,32,0,,86.97222698797762,84.48390466242522,80.05371088652976,82.3180085286243
+color,random,fewshot,5,108,32,0,ok,,89.92462551283275,,

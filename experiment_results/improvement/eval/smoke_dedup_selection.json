@@ -1,0 +1,246 @@
+{
+  "data_dir": "E:\\WorkProjects\\人工智能\\SBO-CRL\\Clustering & Few-shot\\data\\clevr4",
+  "criteria": [
+    "color"
+  ],
+  "methods": [
+    "off",
+    "exact_dedup"
+  ],
+  "threshold": null,
+  "keep_count": null,
+  "keep_ratio": null,
+  "selection_seed": 0,
+  "similarity_mode": "raw",
+  "eval_seeds": [
+    0,
+    1,
+    2
+  ],
+  "shots": [
+    10
+  ],
+  "details": {
+    "color": {
+      "off": {
+        "summary": {
+          "method": "off",
+          "n_original": 108,
+          "n_selected": 108,
+          "keep_ratio": null,
+          "threshold": null,
+          "keep_count": null,
+          "keep_ratio_input": null,
+          "ratio_rounding": "round_half_up_then_clip_1_n",
+          "selection_seed": 0,
+          "similarity_mode": "raw"
+        },
+        "n_selected": 108,
+        "indices": null,
+        "diagnostics": {
+          "texts_used": "original_tensor",
+          "modification": "none"
+        }
+      },
+      "exact_dedup": {
+        "summary": {
+          "method": "exact_dedup",
+          "n_original": 108,
+          "n_selected": 102,
+          "keep_ratio": null,
+          "threshold": null,
+          "keep_count": null,
+          "keep_ratio_input": null,
+          "ratio_rounding": "round_half_up_then_clip_1_n",
+          "selection_seed": 0,
+          "similarity_mode": "raw",
+          "n_duplicate_groups": 6,
+          "n_removed": 6
+        },
+        "n_selected": 102,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          103,
+          104,
+          105,
+          106,
+          107
+        ],
+        "diagnostics": {
+          "n_unique_vectors": 102,
+          "n_duplicate_groups": 6,
+          "n_removed": 6,
+          "removed_indices": [
+            16,
+            23,
+            53,
+            69,
+            83,
+            102
+          ],
+          "duplicate_pairs": [
+            [
+              16,
+              0
+            ],
+            [
+              23,
+              17
+            ],
+            [
+              53,
+              42
+            ],
+            [
+              69,
+              58
+            ],
+            [
+              83,
+              70
+            ],
+            [
+              102,
+              78
+            ]
+          ],
+          "duplicate_groups": [
+            {
+              "kept": 17,
+              "duplicates": [
+                23
+              ]
+            },
+            {
+              "kept": 78,
+              "duplicates": [
+                102
+              ]
+            },
+            {
+              "kept": 0,
+              "duplicates": [
+                16
+              ]
+            },
+            {
+              "kept": 58,
+              "duplicates": [
+                69
+              ]
+            },
+            {
+              "kept": 70,
+              "duplicates": [
+                83
+              ]
+            },
+            {
+              "kept": 42,
+              "duplicates": [
+                53
+              ]
+            }
+          ],
+          "equality_rule": "exact_float64_value_equality"
+        }
+      }
+    }
+  }
+}

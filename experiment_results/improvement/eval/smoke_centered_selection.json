@@ -1,0 +1,128 @@
+{
+  "data_dir": "E:\\WorkProjects\\人工智能\\SBO-CRL\\Clustering & Few-shot\\data\\clevr4",
+  "criteria": [
+    "color"
+  ],
+  "methods": [
+    "semantic_repr"
+  ],
+  "threshold": null,
+  "keep_count": 16,
+  "keep_ratio": null,
+  "selection_seed": 0,
+  "similarity_mode": "centered",
+  "eval_seeds": [
+    0
+  ],
+  "shots": [
+    10
+  ],
+  "details": {
+    "color": {
+      "semantic_repr": {
+        "summary": {
+          "method": "semantic_repr",
+          "n_original": 108,
+          "n_selected": 16,
+          "keep_ratio": 0.148148,
+          "threshold": null,
+          "keep_count": 16,
+          "keep_ratio_input": null,
+          "ratio_rounding": "round_half_up_then_clip_1_n",
+          "selection_seed": 0,
+          "similarity_mode": "centered",
+          "n_duplicate_groups": 0,
+          "n_removed": 92,
+          "n_zero_norm_rows": 0,
+          "final_coverage": 63.86095132
+        },
+        "n_selected": 16,
+        "indices": [
+          0,
+          8,
+          17,
+          25,
+          33,
+          42,
+          54,
+          65,
+          66,
+          70,
+          78,
+          82,
+          84,
+          94,
+          96,
+          103
+        ],
+        "diagnostics": {
+          "selection_order": [
+            42,
+            17,
+            66,
+            0,
+            82,
+            33,
+            70,
+            96,
+            78,
+            94,
+            84,
+            54,
+            25,
+            8,
+            103,
+            65
+          ],
+          "round_gains": [
+            10.60510873,
+            10.29425502,
+            7.34253076,
+            6.01425308,
+            5.08474957,
+            4.66012866,
+            3.96123547,
+            3.30651596,
+            2.68349196,
+            2.11463292,
+            1.73293001,
+            1.69628893,
+            1.38629513,
+            1.14363407,
+            0.95079219,
+            0.88410885
+          ],
+          "cumulative_coverage": [
+            10.60510873,
+            20.89936375,
+            28.2418945,
+            34.25614758,
+            39.34089715,
+            44.00102582,
+            47.96226129,
+            51.26877726,
+            53.95226922,
+            56.06690214,
+            57.79983215,
+            59.49612108,
+            60.88241621,
+            62.02605029,
+            62.97684248,
+            63.86095132
+          ],
+          "final_coverage": 63.86095132,
+          "objective": "F(A) = sum_i max_{j in A} max(0, S_ij)",
+          "tie_break": "smallest original index",
+          "keep_count": 16,
+          "sim_input": "centered",
+          "n_zero_norm_rows": 0,
+          "mean_vector_norm": 0.9175175837461086,
+          "n": 108,
+          "dim": 512,
+          "n_duplicate_groups": 0,
+          "n_removed": 92
+        }
+      }
+    }
+  }
+}

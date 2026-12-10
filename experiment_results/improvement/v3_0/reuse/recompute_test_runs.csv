@@ -1,0 +1,5 @@
+experiment_id,criterion,method,variant,mode,n_original,n_selected,recomputed_n_selected,indices_match,cache_sha256_match,task,shots,eval_seed,status,warning,cluster_n_found,nmi,acc,ari,fm,selection_ms,downstream_ms,note
+fdc3c1ac5b70d2fd,color,adaptive_dedup,q0.90_raw,recompute,108,30,30,True,,,,,ok,,,,,,,15.937,,
+3350f48da3afa5df,count,adaptive_dedup,q0.90_raw,recompute,60,25,25,True,,,,,ok,,,,,,,4.145,,
+113ad9d9fa8b9bd7,shape,adaptive_dedup,q0.90_raw,recompute,318,114,114,True,,,,,ok,,,,,,,9.606,,
+f0b6c7b7de882865,texture,adaptive_dedup,q0.90_raw,recompute,80,39,39,True,,,,,ok,,,,,,,4.444,,

@@ -1,0 +1,84 @@
+{
+  "stability_raw": {
+    "0.8": {
+      "adaptive_std": 0.033251,
+      "fixed_std": 0.177825,
+      "std_reduction_pct": 81.3,
+      "adaptive_range": 0.084259,
+      "fixed_range": 0.464815,
+      "range_reduction_pct": 81.87,
+      "adaptive_mean": 0.275476,
+      "fixed_mean": 0.275146,
+      "match_error": 0.00033
+    },
+    "0.9": {
+      "adaptive_std": 0.076988,
+      "fixed_std": 0.227792,
+      "std_reduction_pct": 66.2,
+      "adaptive_range": 0.209722,
+      "fixed_range": 0.612963,
+      "range_reduction_pct": 65.79,
+      "adaptive_mean": 0.385109,
+      "fixed_mean": 0.385002,
+      "match_error": 0.000107
+    },
+    "0.98": {
+      "adaptive_std": 0.071373,
+      "fixed_std": 0.227183,
+      "std_reduction_pct": 68.58,
+      "adaptive_range": 0.179874,
+      "fixed_range": 0.557407,
+      "range_reduction_pct": 67.73,
+      "adaptive_mean": 0.657231,
+      "fixed_mean": 0.655861,
+      "match_error": 0.001369
+    }
+  },
+  "q098": {
+    "mean_keep_ratio": 0.657231,
+    "mean_compression_ratio": 0.342769,
+    "per_criterion_keep_ratio": {
+      "color": 0.62962963,
+      "shape": 0.55345912,
+      "texture": 0.7125,
+      "count": 0.73333333
+    },
+    "mean_nmi_loss_pp": -1.2075,
+    "per_criterion_nmi_loss_pp": {
+      "color": -0.98,
+      "shape": -1.01,
+      "texture": -1.97,
+      "count": -0.87
+    }
+  },
+  "adaptive_vs_random_nmi": {
+    "n_configs": 12,
+    "mean_delta_pp": -0.7109,
+    "median_pp": -0.6985,
+    "positive": 2,
+    "negative": 10,
+    "min_pp": -2.1207,
+    "max_pp": 0.361
+  },
+  "adaptive_vs_semantic_nmi": {
+    "n_configs": 12,
+    "mean_delta_pp": 0.0893,
+    "positive": 7,
+    "negative": 5
+  },
+  "adaptive_vs_off_nmi": {
+    "n_configs": 12,
+    "mean_delta_pp": -2.2654,
+    "positive": 0,
+    "negative": 12
+  },
+  "arrs_vs_random_nmi": {
+    "count_pct15": 1.4455,
+    "count_pct30": 2.3912,
+    "count_pct45": 1.0075,
+    "texture_pct20": -0.7571,
+    "texture_pct40": -2.9052,
+    "texture_pct60": -1.8317
+  },
+  "note": "所有数值来自 v2_1 原始 CSV；G 的跨配置汇总按 run_id 去重后口径不变（每个配置的 20 个评测种子独立配对）。"
+}

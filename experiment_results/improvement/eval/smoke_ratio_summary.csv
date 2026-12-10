@@ -1,0 +1,3 @@
+criterion,method,task,shots,n_selected,n_metrics,nmi_mean,nmi_std,acc_mean,acc_std,ari_mean,ari_std,fm_mean,fm_std
+color,random,cluster,,32,1,86.9722,0.0,84.4839,0.0,80.0537,0.0,82.318,0.0
+color,random,fewshot,5,32,1,,,89.9246,0.0,,,,

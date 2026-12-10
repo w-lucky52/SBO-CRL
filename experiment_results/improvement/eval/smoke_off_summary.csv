@@ -1,0 +1,5 @@
+criterion,method,task,shots,n_selected,n_metrics,nmi_mean,nmi_std,acc_mean,acc_std,ari_mean,ari_std,fm_mean,fm_std
+color,clip_origin,cluster,,512,3,0.9571,0.8523,12.4268,0.7234,0.3709,0.4186,10.6587,0.3394
+color,clip_origin,fewshot,10,512,3,,,70.8082,1.545,,,,
+color,off,cluster,,108,3,88.7199,0.2756,89.0862,2.5291,82.6923,0.5159,84.5063,0.3701
+color,off,fewshot,10,108,3,,,92.9633,0.7369,,,,

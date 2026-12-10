@@ -1,0 +1,37 @@
+{
+  "details_file": "E:\\WorkProjects\\人工智能\\SBO-CRL\\experiment_results\\improvement\\v2_1\\adaptive_evaluation\\G_diagnostics.json",
+  "mode": "recompute",
+  "data_dir": "E:\\WorkProjects\\人工智能\\SBO-CRL\\Clustering & Few-shot\\data\\clevr4",
+  "eval_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "shots": [
+    1,
+    5,
+    10
+  ],
+  "n_configs": 4,
+  "cache_hashes_checked": false,
+  "indices_match_all": true,
+  "elapsed_s": 0.25,
+  "note": "reuse 模式不运行筛选算法；recompute 模式按记录参数重跑并比对索引"
+}

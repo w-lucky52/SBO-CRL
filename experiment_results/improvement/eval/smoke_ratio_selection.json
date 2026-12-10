@@ -1,0 +1,84 @@
+{
+  "data_dir": "E:\\WorkProjects\\人工智能\\SBO-CRL\\Clustering & Few-shot\\data\\clevr4",
+  "criteria": [
+    "color"
+  ],
+  "methods": [
+    "random"
+  ],
+  "threshold": null,
+  "keep_count": null,
+  "keep_ratio": 0.3,
+  "selection_seed": 0,
+  "similarity_mode": "raw",
+  "eval_seeds": [
+    0
+  ],
+  "shots": [
+    5
+  ],
+  "details": {
+    "color": {
+      "random": {
+        "summary": {
+          "method": "random",
+          "n_original": 108,
+          "n_selected": 32,
+          "keep_ratio": 0.296296,
+          "threshold": null,
+          "keep_count": 32,
+          "keep_ratio_input": 0.3,
+          "ratio_rounding": "round_half_up_then_clip_1_n",
+          "selection_seed": 0,
+          "similarity_mode": "raw",
+          "n_duplicate_groups": 0,
+          "n_removed": 76
+        },
+        "n_selected": 32,
+        "indices": [
+          0,
+          1,
+          3,
+          6,
+          14,
+          18,
+          21,
+          24,
+          26,
+          39,
+          40,
+          44,
+          49,
+          51,
+          53,
+          54,
+          56,
+          57,
+          58,
+          65,
+          66,
+          67,
+          69,
+          77,
+          79,
+          80,
+          87,
+          88,
+          89,
+          90,
+          103,
+          104
+        ],
+        "diagnostics": {
+          "selection_seed": 0,
+          "keep_count": 32,
+          "sampling": "without_replacement",
+          "rng": "numpy.random.default_rng(PCG64)",
+          "sorted_by_original_index": true,
+          "n_duplicate_groups": 0,
+          "n_removed": 76
+        }
+      }
+    }
+  }
+}

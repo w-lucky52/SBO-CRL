@@ -1,0 +1,42 @@
+[
+  {
+    "source": "experiment_results/improvement/v1_1/exploratory/A_runs.csv",
+    "corrected_copy": "v2_1/diagnostics/compression_fix/v1_1__exploratory__A_runs.csv",
+    "rows": 672,
+    "old_field": "compress_ratio",
+    "old_meaning_observed": "1 - k/M 被误写成 k/M（即等于 keep_ratio）",
+    "corrected_field": "compression_ratio_corrected = 1 - keep_ratio"
+  },
+  {
+    "source": "experiment_results/improvement/v1_1/exploratory/B_runs.csv",
+    "corrected_copy": "v2_1/diagnostics/compression_fix/v1_1__exploratory__B_runs.csv",
+    "rows": 1008,
+    "old_field": "compress_ratio",
+    "old_meaning_observed": "1 - k/M 被误写成 k/M（即等于 keep_ratio）",
+    "corrected_field": "compression_ratio_corrected = 1 - keep_ratio"
+  },
+  {
+    "source": "experiment_results/improvement/v1_1/baseline/baseline20_runs.csv",
+    "corrected_copy": "v2_1/diagnostics/compression_fix/v1_1__baseline__baseline20_runs.csv",
+    "rows": 640,
+    "old_field": "compress_ratio",
+    "old_meaning_observed": "1 - k/M 被误写成 k/M（即等于 keep_ratio）",
+    "corrected_field": "compression_ratio_corrected = 1 - keep_ratio"
+  },
+  {
+    "source": "experiment_results/improvement/v1_1/similarity_analysis/C_threshold_stats.csv",
+    "corrected_copy": "v2_1/diagnostics/compression_fix/v1_1__similarity_analysis__C_threshold_stats.csv",
+    "rows": 48,
+    "old_field": "compress_ratio",
+    "old_meaning_observed": "1 - k/M 被误写成 k/M（即等于 keep_ratio）",
+    "corrected_field": "compression_ratio_corrected = 1 - keep_ratio"
+  },
+  {
+    "source": "experiment_results/improvement/v2_0/exploratory/E_runs.csv",
+    "corrected_copy": "v2_1/diagnostics/compression_fix/v2_0__exploratory__E_runs.csv",
+    "rows": 1632,
+    "old_field": "compress_ratio",
+    "old_meaning_observed": "1 - k/M 被误写成 k/M（即等于 keep_ratio）",
+    "corrected_field": "compression_ratio_corrected = 1 - keep_ratio"
+  }
+]
