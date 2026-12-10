@@ -57,9 +57,39 @@ experiment_results/experiments/
 
 ## 5. 待办
 
-- [ ] 与成员3 确认 `run_selection_eval.py` 能否放开 `--criteria`，支持 Cards 的
-      `number` / `suits`（当前写死 clevr4 四条件）
-- [ ] 确认 `experiments` 分支如何取得 `text_selection` 包（合并 improvement，或复制使用）
+- [x] 与成员3 确认 `run_selection_eval.py` 能否放开 `--criteria`，支持 Cards 的
+      `number` / `suits`（已由 `14df6fb` 放开）
+- [x] 确认 `experiments` 分支如何取得 `text_selection` 包（已按 cherry-pick 引入）
 - [ ] 补齐 τ 固定阈值完整网格（成员3 只做了 q 分位数版本）
 - [ ] 六条件 × E1–E6 全量运行
 - [ ] 出图与实验章节
+## 6. Cards 接入验证（2026-12-10）
+
+代码：`dee8cfb`（V3.0.1，含 `text_selection` 包）+ `14df6fb`（Cards 兼容性补丁）已按顺序
+cherry-pick 到 `experiments`，无冲突。运行命令统一加 `--data-dir data/cards`。
+
+单元测试：`python -m pytest tests -q` → 97 passed（当前分支收集到的全部用例）。
+
+### 6.1 与官方基线对齐（`--methods off`，20 个评测种子）
+
+| 条件 | dim | NMI | ACC | ARI | 基线 NMI/ACC/ARI |
+| --- | --- | --- | --- | --- | --- |
+| cards / number | 27 | 24.76 | 28.45 | 12.19 | 24.76 / 28.45 / 12.19 |
+| cards / suits | 46 | 38.65 | 64.57 | 35.95 | 38.65 / 64.57 / 35.95 |
+
+逐位一致，说明非连续标签下的 ACC 修复在真实数据上口径正确，且没有改变原有数值。
+
+补充：`14df6fb` 的 ACC 修复只在 `y_pred` 为 0..K-1（KMeans 输出的常态）时保证
+标签平移/非连续不变性；若 `y_pred` 本身非连续，混淆矩阵会退化。当前流程不触发。
+
+### 6.2 真实数据跑通自适应筛选（`adaptive_dedup`，q=0.90，5 个评测种子）
+
+| 条件 | 压缩 | NMI | 1-shot | 5-shot | 10-shot |
+| --- | --- | --- | --- | --- | --- |
+| number | 27→16（59.3%） | 26.50 | 16.40 | 41.44 | 48.87 |
+| suits | 46→15（32.6%） | 33.53 | 38.25 | 65.86 | 70.73 |
+
+对照 `off`：number 的 NMI 略升（24.76→26.50），suits 明显下降（38.65→33.53），
+再次印证"压缩后精度不保证提升"，符合主方法定位（稳定性/效率，而非精度）。
+
+明细见 `smoke/cards_smoke_off20_*.csv`、`smoke/cards_smoke_adaptive_*.csv`。
