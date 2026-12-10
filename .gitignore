@@ -32,3 +32,6 @@ venv/
 
 # Keep formal baseline experiment logs
 !experiment_results/baseline/**/*.log
+
+# Keep member 4 comparison / ablation logs
+!experiment_results/experiments/**/*.log
