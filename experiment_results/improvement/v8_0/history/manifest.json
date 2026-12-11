@@ -1,0 +1,218 @@
+[
+  {
+    "archive": "v6_expanded_controls.zip",
+    "sha256": "b080e0455e6df2e13636546c179118f3fd7d4b1cb8475b5e1a9a80a77043307c",
+    "description": "V6.18 full/raw/random reference; 8 random seeds",
+    "run_csv_paths": [
+      "v6_expanded/results/color/runs.csv",
+      "v6_expanded/results/count/runs.csv",
+      "v6_expanded/results/shape/runs.csv",
+      "v6_expanded/results/texture/runs.csv"
+    ],
+    "script_paths": [
+      "v6_expanded/analyze.py",
+      "v6_expanded/run.py",
+      "v6_expanded/spectral.py",
+      "v6_expanded/test_spectral.py"
+    ]
+  },
+  {
+    "archive": "v7_mean_anchored_distillation.zip",
+    "sha256": "a8666a3f3c9ce4ebbbf436418678d0d5c61ecbc4531298f24909045265dc1b60",
+    "description": "V7.5 historical reference for V7.8 CLEVR4",
+    "run_csv_paths": [
+      "v7_distill/results/color/runs.csv",
+      "v7_distill/results/count/runs.csv",
+      "v7_distill/results/shape/runs.csv",
+      "v7_distill/results/texture/runs.csv",
+      "v7_distill/runs.csv"
+    ],
+    "script_paths": [
+      "v7_distill/analyze.py",
+      "v7_distill/distill.py",
+      "v7_distill/run.py",
+      "v7_distill/test_distill.py"
+    ]
+  },
+  {
+    "archive": "v7_adaptive_compression.zip",
+    "sha256": "9e3ce7d46f9d38ee60f999929f7252d325c3e187b69dbe88e1fc984eb84585a0",
+    "description": "V7.8 CLEVR4 random and orthogonal controls",
+    "run_csv_paths": [
+      "runs.csv",
+      "results/texture/runs.csv",
+      "results/count/runs.csv",
+      "results/color/runs.csv",
+      "results/shape/runs.csv"
+    ],
+    "script_paths": [
+      "adaptive.py",
+      "distill.py",
+      "test_distill.py",
+      "run.py",
+      "analyze.py"
+    ]
+  },
+  {
+    "archive": "cards_v7_frozen_validation.zip",
+    "sha256": "3b148db9ab32cf06a46e442b53a03d6caf7803a3bc26f2817d4a753683a90004",
+    "description": "V7.0 Cards reference, 5 eval seeds",
+    "run_csv_paths": [
+      "cards_v7_validation/results/number/runs.csv",
+      "cards_v7_validation/results/suits/runs.csv"
+    ],
+    "script_paths": [
+      "cards_v7_validation/frozen_code/candidate.py",
+      "cards_v7_validation/frozen_code/spectral.py",
+      "cards_v7_validation/frozen_code/run_v7_candidate.py",
+      "cards_v7_validation/frozen_code/summarize_v7_candidate.py"
+    ]
+  },
+  {
+    "archive": "cards_v78_adaptive_validation.zip",
+    "sha256": "4b94dc5ce984918c9200713da042fa51e6160a7ce122343b4a1fd738c744133e",
+    "description": "V7.8 Cards random and orthogonal controls (5 seeds)",
+    "run_csv_paths": [
+      "cards_v78_validation/runs.csv",
+      "cards_v78_validation/results/number/runs.csv",
+      "cards_v78_validation/results/suits/runs.csv"
+    ],
+    "script_paths": [
+      "cards_v78_validation/run.py",
+      "cards_v78_validation/distill.py",
+      "cards_v78_validation/test_distill.py",
+      "cards_v78_validation/analyze.py",
+      "cards_v78_validation/adaptive.py"
+    ]
+  },
+  {
+    "archive": "v79_ablation.zip",
+    "sha256": "766d5e3ec10f33775445f4f138f6c3efbdb13b3381c5a55937467dca8e06b656",
+    "description": "V7.9 full ablation, 1008 rows",
+    "run_csv_paths": [
+      "v79_ablation/results/texture/runs.csv",
+      "v79_ablation/results/count/runs.csv",
+      "v79_ablation/results/color/runs.csv",
+      "v79_ablation/results/number/runs.csv",
+      "v79_ablation/results/suits/runs.csv",
+      "v79_ablation/results/shape/runs.csv",
+      "v79_ablation/runs.csv"
+    ],
+    "script_paths": [
+      "v79_ablation/run.py",
+      "v79_ablation/distill.py",
+      "v79_ablation/test_distill.py",
+      "v79_ablation/recon.py",
+      "v79_ablation/test_recon.py",
+      "v79_ablation/analyze.py",
+      "v79_ablation/adaptive.py"
+    ]
+  },
+  {
+    "archive": "v710_budget_repeat.zip",
+    "sha256": "110a097a2f39cf3a285f5de3f1d70698278576a793592bf7b83ac3339e53cbbc",
+    "description": "V7.10 equal budget and 3 overlapping splits, 648 rows",
+    "run_csv_paths": [
+      "v710_budget/results/20261210/color/runs.csv",
+      "v710_budget/results/20261210/count/runs.csv",
+      "v710_budget/results/20261210/number/runs.csv",
+      "v710_budget/results/20261210/shape/runs.csv",
+      "v710_budget/results/20261210/suits/runs.csv",
+      "v710_budget/results/20261210/texture/runs.csv",
+      "v710_budget/results/20261211/color/runs.csv",
+      "v710_budget/results/20261211/count/runs.csv",
+      "v710_budget/results/20261211/number/runs.csv",
+      "v710_budget/results/20261211/shape/runs.csv",
+      "v710_budget/results/20261211/suits/runs.csv",
+      "v710_budget/results/20261211/texture/runs.csv",
+      "v710_budget/results/20261212/color/runs.csv",
+      "v710_budget/results/20261212/count/runs.csv",
+      "v710_budget/results/20261212/number/runs.csv",
+      "v710_budget/results/20261212/shape/runs.csv",
+      "v710_budget/results/20261212/suits/runs.csv",
+      "v710_budget/results/20261212/texture/runs.csv",
+      "v710_budget/runs.csv"
+    ],
+    "script_paths": [
+      "v710_budget/adaptive.py",
+      "v710_budget/analyze.py",
+      "v710_budget/budget.py",
+      "v710_budget/distill.py",
+      "v710_budget/prepare.py",
+      "v710_budget/recon.py",
+      "v710_budget/run.py",
+      "v710_budget/test_budget.py",
+      "v710_budget/test_distill.py",
+      "v710_budget/test_recon.py"
+    ]
+  },
+  {
+    "archive": "v711_normalization_aware.zip",
+    "sha256": "8be394418f7136daf0399da5ad12b502a1089a640a754a13c5cc753c80cdcde6",
+    "description": "V7.11 failed exploration, 216 rows",
+    "run_csv_paths": [
+      "v711_normaware/results/20261211/texture/runs.csv",
+      "v711_normaware/results/20261211/count/runs.csv",
+      "v711_normaware/results/20261211/color/runs.csv",
+      "v711_normaware/results/20261211/number/runs.csv",
+      "v711_normaware/results/20261211/suits/runs.csv",
+      "v711_normaware/results/20261211/shape/runs.csv",
+      "v711_normaware/results/20261212/texture/runs.csv",
+      "v711_normaware/results/20261212/count/runs.csv",
+      "v711_normaware/results/20261212/color/runs.csv",
+      "v711_normaware/results/20261212/number/runs.csv",
+      "v711_normaware/results/20261212/suits/runs.csv",
+      "v711_normaware/results/20261212/shape/runs.csv",
+      "v711_normaware/results/20261210/texture/runs.csv",
+      "v711_normaware/results/20261210/count/runs.csv",
+      "v711_normaware/results/20261210/color/runs.csv",
+      "v711_normaware/results/20261210/number/runs.csv",
+      "v711_normaware/results/20261210/suits/runs.csv",
+      "v711_normaware/results/20261210/shape/runs.csv",
+      "v711_normaware/runs.csv"
+    ],
+    "script_paths": [
+      "v711_normaware/run.py",
+      "v711_normaware/distill.py",
+      "v711_normaware/test_normaware.py",
+      "v711_normaware/test_distill.py",
+      "v711_normaware/recon.py",
+      "v711_normaware/test_recon.py",
+      "v711_normaware/analyze.py",
+      "v711_normaware/normaware.py",
+      "v711_normaware/adaptive.py"
+    ]
+  },
+  {
+    "archive": "v8_preflight_audit.zip",
+    "sha256": "afd8b5554214b4e373e09a947e74bb0064c50797d64f77442dcd56f13c85c5e7",
+    "description": "95/97/99 sensitivity and prototype timing",
+    "run_csv_paths": [
+      "results/sensitivity/texture/runs.csv",
+      "results/sensitivity/count/runs.csv",
+      "results/sensitivity/color/runs.csv",
+      "results/sensitivity/number/runs.csv",
+      "results/sensitivity/suits/runs.csv",
+      "results/sensitivity/shape/runs.csv"
+    ],
+    "script_paths": [
+      "benchmark.py",
+      "sensitivity.py",
+      "adaptive.py",
+      "distill.py",
+      "recon.py"
+    ]
+  },
+  {
+    "archive": "v8_selection_and_efficiency.zip",
+    "sha256": "ec51517eafb4ec2c1c23919c7399bfc2c6363587b623b1ffa70b430635c70c25",
+    "description": "selection and prototype timing",
+    "run_csv_paths": [],
+    "script_paths": [
+      "v8_selection/distill.py",
+      "v8_selection/native_benchmark.py",
+      "v8_selection/recon.py",
+      "v8_selection/adaptive.py"
+    ]
+  }
+]
