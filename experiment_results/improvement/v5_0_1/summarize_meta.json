@@ -1,0 +1,31 @@
+{
+  "source_dir": "E:\\WorkProjects\\人工智能\\SBO-CRL\\experiment_results\\improvement\\v5_0",
+  "source_runs_sha256": "06c2df72b363a047fb709fb1eb766e3ffcb2f3c6eede81dd2c4a7bbcf19e2e14",
+  "n_rows": 5120,
+  "run_id_unique": true,
+  "unique_run_id": 5120,
+  "status_counts": {
+    "ok": 5120
+  },
+  "failures": 0,
+  "nnls": {
+    "n_rows": 1440,
+    "n_unique": 1440,
+    "duplicates": 0,
+    "failures": 0
+  },
+  "env": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "sklearn": "1.7.2",
+    "torch": "2.15.0+cpu",
+    "threadpoolctl": "3.5.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "omp_num_threads": null,
+    "mkl_num_threads": null,
+    "openblas_num_threads": null,
+    "torch_num_threads": 1
+  },
+  "note": "V5.0.1 修正：聚类指标仅取 task=cluster，Few-shot ACC 按 shots 区分；Random 在同一评测种子内对筛选种子平均后配对"
+}

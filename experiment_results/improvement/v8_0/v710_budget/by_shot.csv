@@ -1,0 +1,13 @@
+control,dataset,shots,delta
+fixed_anchor,cards,1,0.2998816934743361
+fixed_anchor,cards,5,0.43848987312460647
+fixed_anchor,cards,10,0.19696839678902991
+fixed_anchor,clevr4,1,0.3809335181884197
+fixed_anchor,clevr4,5,1.0394693200663352
+fixed_anchor,clevr4,10,1.4864864864864875
+uncentered_reconstructed,cards,1,-1.214812352835616e-05
+uncentered_reconstructed,cards,5,-0.052584897321181025
+uncentered_reconstructed,cards,10,-0.14363791190719036
+uncentered_reconstructed,clevr4,1,0.03796131247111756
+uncentered_reconstructed,clevr4,5,0.09353233830845792
+uncentered_reconstructed,clevr4,10,0.07107107107107227

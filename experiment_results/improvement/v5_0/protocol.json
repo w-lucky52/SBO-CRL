@@ -1,0 +1,54 @@
+{
+  "protocol": "calibration20_holdout80",
+  "dataset": "clevr4",
+  "criteria": [
+    "color",
+    "shape",
+    "texture",
+    "count"
+  ],
+  "split_seed": 20261210,
+  "calibration_fraction": 0.2,
+  "ratio": 0.5,
+  "eval_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "random_selection_seeds": [
+    101,
+    102,
+    103
+  ],
+  "shots": [
+    1,
+    5,
+    10
+  ],
+  "mode": "both",
+  "v4_dir": "E:\\WorkProjects\\人工智能\\IR-SBO-research\\extracted\\V4.2_validation_results",
+  "env": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "torch": "2.15.0+cpu",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "note": "V4.2 锁定协议复现；reuse 用保存索引，recompute 重新计算"
+}

@@ -1,0 +1,20 @@
+{
+  "cache_hashes": {
+    "suits_image_embedding.npy": "045444c5dce03a31be16f7a9a8b2985ab7056ae926ec8311b7cd836d354d33db",
+    "suits_common_texts.npy": "05e008135e5578dcfa58d79b26fee1faacfaafdfdfd77ecff62c4f41ad41516d",
+    "suits_labels.txt": "ef7b7d6e85b063b8546abf0873c09a4934ef25ab1509d692cbcf33c57fcec32f"
+  },
+  "fit_hash": "67c4633b42d74469b5210e6169e6ab850dddff146934ed6d6b3b249f57132d38",
+  "eval_hash": "2f6eaebde11e812b3f0c5fd1604f79d440595f4cfae5f503e2c35a003ad4290f",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "numpy": "2.3.5",
+  "torch": "2.10.0+cpu",
+  "sklearn": "1.8.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "rank": 17,
+  "energy": {
+    "anchor": 0.9744859808076608,
+    "pca": 0.9755591684226669
+  },
+  "n_clusters": 4
+}
