@@ -1,0 +1,57 @@
+{
+  "criterion": "texture",
+  "pairs": {
+    "n_calibration": 2106,
+    "n_pairs": 16384,
+    "seed": 20261212,
+    "distinct_pairs": true,
+    "ordered": "sorted (i<j)"
+  },
+  "pairs_sha256": "dccbad6557bbd254ab72388f77899e483695a4606c91bc0050c65d041f1981ec",
+  "label_mapping": {
+    "n_classes": 10,
+    "original_classes": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+    ],
+    "mapping": {
+      "0.0": 0,
+      "1.0": 1,
+      "2.0": 2,
+      "3.0": 3,
+      "4.0": 4,
+      "5.0": 5,
+      "6.0": 6,
+      "7.0": 7,
+      "8.0": 8,
+      "9.0": 9
+    },
+    "inverse": {
+      "0": 0.0,
+      "1": 1.0,
+      "2": 2.0,
+      "3": 3.0,
+      "4": 4.0,
+      "5": 5.0,
+      "6": 6.0,
+      "7": 7.0,
+      "8": 8.0,
+      "9": 9.0
+    },
+    "was_contiguous": true,
+    "original_min": 0.0,
+    "original_max": 9.0
+  },
+  "env": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5"
+  }
+}
