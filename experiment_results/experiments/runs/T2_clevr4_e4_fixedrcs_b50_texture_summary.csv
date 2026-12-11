@@ -1,0 +1,5 @@
+criterion,method,task,shots,similarity_mode,n_selected,selection_seed,experiment_id,n_runs,nmi_mean,nmi_std,acc_mean,acc_std,ari_mean,ari_std,fm_mean,fm_std
+texture,fixed_rcs,cluster,,raw,40,0,f392aed675a5,20,8.0521,0.6645,21.9148,0.7585,4.366,0.4095,14.1679,0.3725
+texture,fixed_rcs,fewshot,1,raw,40,0,f392aed675a5,20,,,18.5253,2.018,,,,
+texture,fixed_rcs,fewshot,10,raw,40,0,f392aed675a5,20,,,43.9589,2.3657,,,,
+texture,fixed_rcs,fewshot,5,raw,40,0,f392aed675a5,20,,,34.2124,2.8478,,,,

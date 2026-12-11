@@ -1,0 +1,11 @@
+criterion,method,task,shots,similarity_mode,n_selected,selection_seed,experiment_id,n_runs,nmi_mean,nmi_std,acc_mean,acc_std,ari_mean,ari_std,fm_mean,fm_std
+color,cosine_dedup,cluster,,raw,4,0,3011ad491ea2,20,55.9418,0.6366,49.7868,1.9305,36.3037,1.1333,43.309,0.954
+color,cosine_dedup,fewshot,1,raw,4,0,3011ad491ea2,20,,,45.6297,3.5143,,,,
+color,cosine_dedup,fewshot,10,raw,4,0,3011ad491ea2,20,,,60.9012,1.0522,,,,
+color,cosine_dedup,fewshot,5,raw,4,0,3011ad491ea2,20,,,57.609,1.6624,,,,
+count,cosine_dedup,cluster,,raw,1,0,ef601ecb9419,20,0.0,0.0,10.3504,0.0,0.0,0.0,31.6152,0.0
+shape,cosine_dedup,cluster,,raw,6,0,729deb5691d3,20,34.5176,1.1997,40.0831,1.93,21.4382,1.3057,29.6964,1.1835
+shape,cosine_dedup,fewshot,1,raw,6,0,729deb5691d3,20,,,28.273,4.2002,,,,
+shape,cosine_dedup,fewshot,10,raw,6,0,729deb5691d3,20,,,45.2627,1.4889,,,,
+shape,cosine_dedup,fewshot,5,raw,6,0,729deb5691d3,20,,,40.5768,1.6192,,,,
+texture,cosine_dedup,cluster,,raw,1,0,043c690d4b63,20,0.0,0.0,10.7872,0.0,0.0,0.0,31.6293,0.0

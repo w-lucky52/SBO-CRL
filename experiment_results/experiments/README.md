@@ -33,7 +33,7 @@
 本机环境（已通过逐位对齐验证，与成员3 的结果一致）：
 
 ```text
-Python 3.10.11  (D:\ai-class\venvs\crl)
+Python 3.10.11（虚拟环境置于仓库之外，避免污染项目目录）
 torch 2.14.1+cu126 / numpy 1.26.4 / scikit-learn 1.5.2 / scipy 1.13.1
 OMP_NUM_THREADS=8
 ```

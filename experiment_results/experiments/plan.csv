@@ -1,0 +1,13 @@
+编号,阶段,任务,数据集,条件,方法或参数,评测种子,任务类型,状态,产出,备注
+T0,准备,画图与数据环境,-,-,matplotlib / pandas,-,-,已完成,-,matplotlib 3.10.9；pandas 2.3.3；numpy 1.26.4 未变动
+T1,校验,基线对齐（E1/E2）,clevr4,color shape texture count,clip_origin / off,20,cluster + 1/5/10-shot,已完成,校验报告,须与 experiment_results/baseline/baseline_summary.csv 一致
+T2,主实验,对照实验 E3–E6,clevr4,color shape texture count,random / fixed_rcs / semantic_repr / arrs,20,cluster + 1/5/10-shot,已完成,runs + summary CSV,对比必须在相同 n_selected 下
+T3,主实验,同维度对齐,clevr4,color shape texture count,n_selected 对齐,-,-,已完成,维度对齐对照表,不同维度不可直接比较
+T4,敏感性,tau 敏感性,clevr4,color shape texture count,cosine_dedup / centered_dedup / fixed_rcs × tau=0.80/0.85/0.90/0.95/0.98,20,cluster + 1/5/10-shot,已完成,sensitivity.csv,成员3 只做了 q 分位数版本
+T5,消融,消融实验,clevr4,color shape texture count,raw vs centered；压缩率 25/50/75%；20 个 selection_seed,20,cluster + 1/5/10-shot,已完成,ablation.csv,selection_seed 与 eval_seed 分开记录
+T6,统计,配对差值与显著性,clevr4,color shape texture count,RandomMean 再 Delta；95% t CI,-,-,已完成,stats.csv,不可把 5×20 当 100 个独立样本
+T7,图表,柱状图 / 折线图 / 散点图,clevr4,color shape texture count,-,-,-,已完成,figures/*.png + 生成脚本,配色与字体统一
+T8,写作,实验结果与分析章节,-,-,-,-,-,已完成,中英文报告章节,术语与成员2/5 对齐
+T9,交接,交付成员5,-,-,-,-,-,待开始,CSV + 图 + 章节 + 结论摘要,按成员5 排版要求
+S1,加分,Cards 扩展实验,cards,number suits,与 T2 同口径,20,cluster + 1/5/10-shot,已完成,cards_*.csv,--data-dir data/cards；须用修复后脚本
+
