@@ -3,16 +3,30 @@
 Two randomised families, each in a no-calibration and a whitened variant, all at
 exactly the V8.0 synthesized rank k for that criterion:
 
-  random_text  k text bases drawn at random, projected directly (VRN compensation),
-               i.e. the frozen ResponseCandidate selector='random' path.
+  random_text  k text bases drawn at random, projected through the frozen VRN
+               normalization (the frozen ResponseCandidate selector='random'
+               path).  Built with spectral=False so the base transform performs
+               no calibration at all; the calibrated variant then fits exactly one
+               SpectralCalibration(alpha=.25) on the calibration split.
   random_orth  a random orthonormal k-frame applied to the full image response,
-               then the native task normalisation.
+               followed by the frozen normalization protocol (see below).
 
-random_text reuses the frozen pipeline wholesale, so its whitened variant is
-directly comparable with synth_white.  random_orth cannot use the VRN text
-grouping (there are no text bases behind the axes), so it uses the native task
-normalisation followed by the same SpectralCalibration(alpha=.25).  This
-difference is recorded in meta.json and must be stated when reporting.
+Both randomised families start from an *uncalibrated* representation, so that
+level 'none' performs zero calibrations and level 'white' performs exactly one.
+Every row carries n_calibrations (0 or 1) so the count is auditable from the
+records themselves, not from reading this script.
+
+random_orth normalization follows the frozen calibration-mean protocol instead
+of normalising each pool with its own statistics:
+
+  cluster    z = y / ||y||                     (row unit, same as both frozen arms)
+  fewshot    a = q^T 1_M / sqrt(M)             (mean direction in the k-frame)
+             mu = mean_{calibration}(y @ a)     (frozen calibration statistic)
+             z = (y - mu a) / sqrt((||y||^2 - (y@a)^2) / (M - 1))
+
+which is the same formula the frozen PCA branch uses (method != 'anchor' in
+synthesis._normalize).  mu is fitted once on the calibration split and then
+applied unchanged to the evaluation pool, so the two pools share one statistic.
 
 Two deterministic reference arms are fitted in the same process, on the same
 calibration split, at the same k, through the same normalisation and the same
@@ -25,6 +39,8 @@ SpectralCalibration(alpha=.25):
           ranks are equal).  Uncentred because choose_basis uses eigh(f.T@f/len(f))
           without subtracting the mean, which is the "strict uncentred PCA"
           comparison; it is PCA of the response matrix, not of raw CLIP features.
+          No extra row_unit is applied: transform(calibrated=True) already
+          row-normalises the cluster output.
 
 Putting anchor/pca in this run keeps every number in one process, same library
 versions, same split and same evaluation seeds, so no delta mixes two
@@ -33,6 +49,19 @@ implementations.
 Every randomised arm is repeated over several selection seeds so that the
 subspace-draw variance can be reported; selection seeds are never pooled with
 evaluation seeds as independent samples.
+
+Revision note (2026-12): the first version of this script had three defects that
+the reviewer caught and this revision fixes -- (1) the base transform already
+applied one spectral calibration, so 'none' was calibrated once and 'white'
+twice; (2) random_orth normalised the calibration and evaluation pools with
+their own statistics; (3) the cluster reference arms re-applied row_unit on top
+of the frozen transform.  The old records are kept under v8_controls_legacy/.
+
+A fourth point came out of review of this revision: the spectral operator must be
+fitted on the raw projected coordinates and the single row L2 normalisation
+applied afterwards, which is the order used by the frozen reference path and by
+the six-arm ablation. random_orth_prep therefore returns cluster rows unnormalised
+and 'run' applies row_unit exactly once.
 """
 import argparse, csv, json, platform, sys, warnings
 from pathlib import Path
@@ -55,8 +84,6 @@ from run_selection_eval import (
     evaluate_clustering,
     few_shot_split,
     linear_probe,
-    normalize_for_clustering,
-    normalize_for_fewshot,
 )
 
 FAMILIES = ("random_text", "random_orth")
@@ -68,6 +95,45 @@ def orth_frame(d, k, seed):
     g = np.random.default_rng(seed).standard_normal((d, k))
     q, _ = np.linalg.qr(g)
     return q[:, :k]
+
+
+def random_text_prep(cand):
+    """Frozen VRN path with the base-transform calibration switched off."""
+    def prep(rows_, task):
+        return np.asarray(cand.transform(rows_, task=task, calibrated=False))
+    return prep
+
+
+def random_orth_prep(q, mu, M):
+    """Frozen calibration-mean protocol applied to a random k-frame.
+
+    Cluster rows are returned unnormalised: the single row L2 normalisation is
+    applied once, in ``run``, next to every other arm. Few-shot rows use the
+    frozen calibration mean and the reconstructed-coordinate variance, the same
+    formula as the ``pca`` branch.
+    """
+    a = q.T @ np.ones(M) / np.sqrt(M)
+
+    def prep(rows_, task):
+        y = np.asarray(rows_, dtype=np.float64)
+        if task == "cluster":
+            if not np.isfinite(y).all():
+                raise ValueError("nonfinite projection")
+            return y
+        if task == "fewshot":
+            proj = y @ a
+            d = np.sqrt(np.maximum(np.sum(y ** 2, axis=1) - proj ** 2, 0.0) / (M - 1))
+            d = d[:, None]
+            y = y - mu * a
+        else:
+            raise ValueError(f"unknown task {task}")
+        if not np.isfinite(d).all() or np.any(d <= 0):
+            raise ValueError("invalid row norm or variance")
+        z = y / d
+        if not np.isfinite(z).all():
+            raise ValueError("nonfinite normalization")
+        return z
+    return prep
 
 
 def run(a):
@@ -93,34 +159,34 @@ def run(a):
                 if family == "random_text":
                     cand = ResponseCandidate.fit(rep[ci].numpy(), selector="random",
                                                  retention=k / M, compensation=True,
-                                                 spectral=True, texts=txt, selection_seed=s)
+                                                 spectral=False, texts=txt, selection_seed=s)
                     if len(cand.indices) != k:
                         raise SystemExit(f"retention mismatch: {len(cand.indices)} != {k}")
+                    prep = random_text_prep(cand)
                     cal_raw, ev_raw = rep[ci].numpy(), rep[ei].numpy()
-
-                    def uncal(rows_, task, calibrated=True, _c=cand):
-                        return _c.transform(rows_, task=task, calibrated=calibrated)
                 else:
                     q = orth_frame(M, k, 1000 + s)
                     cal_raw = np.asarray(rep[ci].numpy(), dtype=np.float64) @ q
                     ev_raw = np.asarray(rep[ei].numpy(), dtype=np.float64) @ q
-
-                    def uncal(rows_, task, calibrated=True, _task=None):
-                        f = normalize_for_clustering if task == "cluster" else normalize_for_fewshot
-                        return f(torch.from_numpy(rows_)).numpy().astype(np.float64)
+                    a_vec = q.T @ np.ones(M) / np.sqrt(M)
+                    mu = float(np.mean(cal_raw @ a_vec))       # calibration statistic only
+                    prep = random_orth_prep(q, mu, M)
 
                 for level in LEVELS:
                     for task in ("cluster", "fewshot"):
-                        z_cal = uncal(cal_raw, task)
-                        z_eval = uncal(ev_raw, task)
+                        z_cal = prep(cal_raw, task)
+                        z_eval = prep(ev_raw, task)
                         if level == "none":
-                            H = z_eval
+                            H, n_cal = z_eval, 0
                         else:
                             op = SpectralCalibration.fit(z_cal, alpha=.25)
-                            H = op.transform(z_eval)
-                        H = row_unit(H) if task == "cluster" else H.astype(np.float32)
+                            H, n_cal = np.asarray(op.transform(z_eval)), 1
+                        if task == "cluster":
+                            H = row_unit(H)
+                        else:
+                            H = np.asarray(H, dtype=np.float32)
                         assert H.shape[1] == k, (family, task, H.shape, k)
-                        _emit(rows, a, family, level, s, task, k, M, ye, H, K)
+                        _emit(rows, a, family, level, s, task, k, M, ye, H, K, n_cal)
             print(a.criterion, f"selection_seed={s}", "done", flush=True)
 
         # 两个确定性参考臂：同进程、同划分、同 k、同归一化与谱校准，无选择种子
@@ -130,9 +196,7 @@ def run(a):
                 raise SystemExit(f"{family} rank mismatch: {model.rank} != {k}")
             for task in ("cluster", "fewshot"):
                 H = model.transform(img[ei], task=task, calibrated=True)
-                if task == "cluster":
-                    H = row_unit(H)
-                _emit(rows, a, family, "calibrated", -1, task, k, M, ye, H, K)
+                _emit(rows, a, family, "calibrated", -1, task, k, M, ye, H, K, 1)
             print(a.criterion, f"reference={family}", "done", flush=True)
 
         assert hashes == cache_hashes(a.data_dir, a.criterion)
@@ -145,16 +209,25 @@ def run(a):
             python=sys.version, numpy=np.__version__, torch=torch.__version__,
             sklearn=sklearn.__version__, platform=platform.platform(),
             rank=k, M=M, selection_seeds=a.selection_seeds,
-            note="random_text uses frozen VRN+spectral path; random_orth uses native task "
-                 "normalisation then the same SpectralCalibration(alpha=.25)",
+            note="base transform carries no calibration; level none = 0 calibrations, "
+                 "level white = 1 SpectralCalibration(alpha=.25) fitted on the "
+                 "calibration split in raw projected coordinates, row L2 applied once "
+                 "afterwards; random_orth uses the frozen calibration-mean "
+                 "normalisation (a = q^T 1/sqrt(M), mu fitted on the calibration "
+                 "split only); reference arms apply no extra row_unit",
+            revisions=["base transform calibrated=False, spectral=False",
+                       "random_orth uses frozen calibration-mean normalisation",
+                       "cluster reference arms drop the duplicate row_unit",
+                       "random_orth cluster: whitening fitted on raw coordinates, "
+                       "single row_unit afterwards"],
             n_clusters=K), indent=2))
 
 
-def _emit(rows, a, family, level, s, task, width, M, ye, H, K):
+def _emit(rows, a, family, level, s, task, width, M, ye, H, K, n_cal):
     for es in range(3):
         base = dict(criterion=a.criterion, family=family, level=level,
                     selection_seed=s, task=task, split_seed=a.split, eval_seed=es,
-                    k=width, M=M)
+                    k=width, M=M, n_calibrations=n_cal)
         if task == "cluster":
             with warnings.catch_warnings(record=True) as ws:
                 warnings.simplefilter("always")

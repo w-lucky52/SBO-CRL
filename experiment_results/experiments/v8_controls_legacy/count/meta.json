@@ -1,0 +1,19 @@
+{
+  "cache_hashes": {
+    "count_image_embedding.npy": "e971b186bce3a148d7ca0fa27d4c4b558c48f410545ecedb7bdcca5edb41bcec",
+    "count_common_texts.npy": "66fca46dd65e5c514d5c80b2abe4190ecf865e7cb3385f77d992020763573b8e",
+    "count_labels.txt": "8cae82f434d2df3a25e06d21085b391e5013c27110ff401e90bd7a7b7eedf692"
+  },
+  "fit_hash": "9639c9950b9f4d6608d778e2436e38f44d4b6a3c7fdcd003924c180af1bb0bc5",
+  "eval_hash": "0f7d9c69f4ec2e70cc0c8c861605bbde419d2ab1731a945d65d1e36316a148e0",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "torch": "2.14.1+cu126",
+  "sklearn": "1.5.2",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "rank": 21,
+  "M": 60,
+  "selection_seeds": 5,
+  "note": "random_text uses frozen VRN+spectral path; random_orth uses native task normalisation then the same SpectralCalibration(alpha=.25)",
+  "n_clusters": 10
+}
