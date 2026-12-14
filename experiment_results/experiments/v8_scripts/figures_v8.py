@@ -29,7 +29,7 @@ DATASET = {"color": "CLEVR4", "shape": "CLEVR4", "texture": "CLEVR4",
            "count": "CLEVR4", "number": "Cards", "suits": "Cards"}
 C_CLEVR = "#2f6f9f"
 C_CARDS = "#c0783a"
-plt.rcParams.update({"figure.dpi": 160, "font.size": 9, "axes.spines.top": False,
+plt.rcParams.update({"figure.dpi": 160, "savefig.dpi": 300, "font.size": 9, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True,
                      "grid.alpha": .25, "grid.linewidth": .6})
 
@@ -63,7 +63,7 @@ def fig4():
     ax.set_title("V8.0 dimensionality allocation (97% residual-energy threshold)")
     ax.legend(loc="lower center", bbox_to_anchor=(.5, -.52), ncol=2, frameon=False)
     fig.tight_layout()
-    fig.savefig(FIG / "fig4_compression.png")
+    fig.savefig(FIG / "fig4_compression.png", dpi=300)
     plt.close(fig)
 
 
@@ -97,7 +97,7 @@ def fig5():
                bbox_to_anchor=(.5, -.06), ncol=2, frameon=False)
     fig.suptitle("Ablation: dimensionality x spectral calibration (same split and eval seeds)", y=1.02)
     fig.tight_layout()
-    fig.savefig(FIG / "fig5_ablation.png", bbox_inches="tight")
+    fig.savefig(FIG / "fig5_ablation.png", bbox_inches="tight", dpi=300)
     plt.close(fig)
 
 
@@ -119,7 +119,7 @@ def fig6():
     ax.set_title("Same-budget controls: difference from V8.0 (positive = V8.0 better)")
     ax.legend(frameon=False, ncol=3, fontsize=7)
     fig.tight_layout()
-    fig.savefig(FIG / "fig6_controls.png")
+    fig.savefig(FIG / "fig6_controls.png", dpi=300)
     plt.close(fig)
 
 
@@ -143,7 +143,7 @@ def fig7():
     ax.set_title("Few-shot change by shot count")
     ax.legend(frameon=False)
     fig.tight_layout()
-    fig.savefig(FIG / "fig7_shots.png")
+    fig.savefig(FIG / "fig7_shots.png", dpi=300)
     plt.close(fig)
 
 
@@ -163,7 +163,7 @@ def fig8():
     axes[1].set_title("Resulting budget")
     axes[0].legend(frameon=False)
     fig.tight_layout()
-    fig.savefig(FIG / "fig8_sensitivity.png")
+    fig.savefig(FIG / "fig8_sensitivity.png", dpi=300)
     plt.close(fig)
 
 
@@ -188,7 +188,7 @@ def fig9():
     ax.set_title("Measured speed-up at full batch, single-thread CPU")
     ax.legend(frameon=False, ncol=3)
     fig.tight_layout()
-    fig.savefig(FIG / "fig9_efficiency.png")
+    fig.savefig(FIG / "fig9_efficiency.png", dpi=300)
     plt.close(fig)
 
 
