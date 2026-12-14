@@ -1,0 +1,15 @@
+source,dataset_or_pooled,control,nmi_delta_pp,fewshot_delta_pp
+v710,pooled,fixed_anchor,0.3244,0.7499
+v710,pooled,uncentered_reconstructed,0.3374,0.0232
+v710_shot1,cards,fixed_anchor,,0.2999
+v710_shot5,cards,fixed_anchor,,0.4385
+v710_shot10,cards,fixed_anchor,,0.197
+v710_shot1,clevr4,fixed_anchor,,0.3809
+v710_shot5,clevr4,fixed_anchor,,1.0395
+v710_shot10,clevr4,fixed_anchor,,1.4865
+v710_shot1,cards,uncentered_reconstructed,,-0.0
+v710_shot5,cards,uncentered_reconstructed,,-0.0526
+v710_shot10,cards,uncentered_reconstructed,,-0.1436
+v710_shot1,clevr4,uncentered_reconstructed,,0.038
+v710_shot5,clevr4,uncentered_reconstructed,,0.0935
+v710_shot10,clevr4,uncentered_reconstructed,,0.0711

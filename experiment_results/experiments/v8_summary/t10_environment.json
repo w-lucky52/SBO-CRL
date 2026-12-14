@@ -1,0 +1,25 @@
+{
+  "device": "Intel Core i7-14650HX (16C/24T), 15.7 GB RAM, Windows 10 10.0.26300",
+  "versions": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "1.26.4",
+    "torch": "2.14.1+cu126",
+    "sklearn": "1.5.2",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "protocol": {
+    "seed": 20261210,
+    "fraction": 0.2,
+    "tau": 0.97,
+    "threads": 1,
+    "repeats": 7,
+    "warmups": 3,
+    "batch_sizes": [
+      1,
+      256,
+      "all"
+    ]
+  },
+  "baseline": "native_fitmean",
+  "note": "单线程 CPU，中位数，不含编码器/校准拟合/IO/下游训练"
+}

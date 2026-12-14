@@ -1,0 +1,7 @@
+dataset,criterion,M,k,removed,compression_pct,retention
+CLEVR4,color,108,25,83,76.85,0.2315
+CLEVR4,shape,318,43,275,86.48,0.1352
+CLEVR4,texture,80,33,47,58.75,0.4125
+CLEVR4,count,60,21,39,65.0,0.35
+Cards,number,27,14,13,48.15,0.5185
+Cards,suits,46,17,29,63.04,0.3696
