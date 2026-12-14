@@ -40,28 +40,49 @@ def mean(v):
 
 
 # ---------------------------------------------------------------- T1 复现
+# 两套协议必须分开：官方 20 种子跑完整数据集；V8.0 跑 20/80 单次划分 + 3 个评测种子。
+# 第一版把 T1_clevr4_e1_origin_runs.csv 里 clip_origin 与 off 两种方法混在一起平均，
+# color 的 CLIP NMI 被抬到 44.8385（实际 clip_origin 只有 0.9571），Cards 少样本因引用只含
+# 聚类的 smoke 文件而全是 nan。本版改为直接读官方基线汇总表，不再混算。
+OFFICIAL = HERE.parents[2] / "baseline" / "baseline_summary.csv"
+METRIC_COL = {"nmi": "NMI", "acc": "ACC", "ari": "ARI",
+              "acc_1shot": "1-shot", "acc_5shot": "5-shot", "acc_10shot": "10-shot"}
+
+
 def t1_reproduction():
-    """CLIP 原维度与官方 CRL 原维度在 CLEVR4 四条件 + Cards 两条件上的复现。"""
+    """官方 20 种子基线（完整数据集）与 V8.0 匹配协议（20/80 划分、3 种子）。"""
     out = []
-    clevr = {"clip_origin": EXP / "runs" / "T1_clevr4_e1_origin_runs.csv",
-             "crl_origin": EXP / "runs" / "T1_clevr4_e2_off_runs.csv"}
-    for method, path in clevr.items():
-        recs = rows(path)
-        for c in ["color", "shape", "texture", "count"]:
-            sub = [r for r in recs if r["criterion"] == c and r["status"] == "ok"
-                   and int(r["eval_seed"]) in MAIN_EVAL_SEEDS]
-            for task in ("cluster", "fewshot"):
-                part = [r for r in sub if r["task"] == task]
-                metric = "nmi" if task == "cluster" else "acc"
-                out.append([DATASET[c], c, method, task, round(mean([float(r[metric]) for r in part]), 4)])
-    cards = rows(EXP / "smoke" / "cards_smoke_off20_runs.csv")
-    for c in ["number", "suits"]:
-        for task in ("cluster", "fewshot"):
-            part = [r for r in cards if r["criterion"] == c and r["task"] == task
-                    and int(r["eval_seed"]) in MAIN_EVAL_SEEDS and r["status"] == "ok"]
-            metric = "nmi" if task == "cluster" else "acc"
-            out.append([DATASET[c], c, "crl_origin", task, round(mean([float(r[metric]) for r in part]), 4)])
-    write("t01_reproduction.csv", ["dataset", "criterion", "method", "task", "mean"], out)
+    for r in rows(OFFICIAL):
+        c, method = r["criterion"], r["method"]
+        label = "CLIP+CRL" if "CRL" in method else "CLIP"
+        for metric, col in METRIC_COL.items():
+            if not r.get(col):
+                continue
+            out.append([DATASET[c], c, label, r["feature_dim"],
+                        "official_20seed_full_dataset", metric,
+                        round(float(r[col]), 4), "baseline_summary.csv"])
+
+    for c in CRIT:
+        recs = rows(V8 / "results" / c / "runs.csv")
+        k = int(recs[0]["k"])
+        M = int(recs[0]["M"])
+        for method, dim in (("anchor", k), ("matched_full", M)):
+            name = "V8.0" if method == "anchor" else "matched_full"
+            for metric in ("nmi", "acc", "ari"):
+                vals = [float(r[metric]) for r in recs
+                        if r["method"] == method and r["task"] == "cluster" and r.get(metric)]
+                out.append([DATASET[c], c, name, dim, "v8_matched_3seed",
+                            metric, round(mean(vals), 4), "improvement/v8_0"])
+            for shots in (1, 5, 10):
+                vals = [float(r["acc"]) for r in recs
+                        if r["method"] == method and r["task"] == "fewshot"
+                        and r.get("shots") and int(r["shots"]) == shots]
+                out.append([DATASET[c], c, name, dim, "v8_matched_3seed",
+                            f"acc_{shots}shot", round(mean(vals), 4), "improvement/v8_0"])
+    write("t01_reproduction.csv",
+          ["dataset", "criterion", "method", "feature_dim", "protocol", "metric", "value", "source"], out)
+    col = [r for r in out if r[1] == "color" and r[2] == "CLIP" and r[5] == "nmi"]
+    print(f"  T01 校验：color CLIP NMI = {col[0][6]}（官方口径），行数 {len(out)}")
 
 
 # ---------------------------------------------------------- T2 第一轮探索
@@ -110,7 +131,7 @@ def t4_compression():
     write("t04_compression.csv",
           ["dataset", "criterion", "M", "k", "removed", "compression_pct", "retention"], out)
     for ds in ("CLEVR4", "Cards"):
-        vals = [float(r[5]) for r in out if r[0] == ds]
+        vals = [100 * (r[2] - r[3]) / r[2] for r in out if r[0] == ds]
         print(f"  {ds} 平均压缩 {mean(vals):.2f}%")
 
 

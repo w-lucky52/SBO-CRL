@@ -13,6 +13,7 @@ Every number below can be recomputed from the ten tables in `v8_summary/`; per-s
 | Few-shot | 1 / 5 / 10 per class, logistic-regression probe |
 | Synthesis | tau = 0.97, alpha = 0.25, ridge ratio 0.1 |
 | Aggregation | criteria equally weighted; few-shot equally weighted over 1/5/10-shot |
+| Official reproduction | 20 seeds on the full dataset, used only in Table 2 and never pooled with the matched protocol above |
 
 Three conventions bind the text:
 
@@ -28,9 +29,24 @@ The main table compares `anchor` with one baseline, `matched_full` (full width, 
 
 **Cache hashes.** All 18 files (three per condition) match the SHA-256 values in `v8_0/results/<criterion>/meta.json`; k = 25 / 43 / 33 / 21 / 14 / 17.
 
+**Table 1. CLIP and CLIP+CRL reproduction (each cell: NMI / 1-shot / 10-shot)**
+
+| Condition | Official width M→k | Official CLIP | Official CLIP+CRL | V8.0 (matched protocol) | matched_full (matched protocol) |
+|---|---|---|---|---|---|
+| color | 512→108 | 0.69 / 26.85 / 69.99 | 88.18 / 65.71 / 93.21 | 90.19 / 72.96 / 92.89 | 88.34 / 67.76 / 93.85 |
+| shape | 512→318 | 74.59 / 58.17 / 89.48 | 78.58 / 58.73 / 92.29 | 86.66 / 60.34 / 92.84 | 79.72 / 58.04 / 92.44 |
+| texture | 512→80 | 1.14 / 17.45 / 36.31 | 10.62 / 18.75 / 45.53 | 13.34 / 22.05 / 46.00 | 10.59 / 19.45 / 45.77 |
+| count | 512→60 | 9.42 / 17.50 / 25.45 | 25.75 / 23.38 / 32.42 | 25.29 / 24.51 / 33.30 | 25.48 / 24.65 / 33.77 |
+| number | 512→27 | 16.34 / 20.63 / 41.85 | 24.76 / 17.67 / 51.10 | 35.95 / 21.54 / 48.61 | 24.25 / 17.53 / 50.03 |
+| suits | 512→46 | 16.44 / 37.64 / 65.99 | 38.65 / 37.12 / 72.65 | 37.62 / 44.78 / 67.82 | 34.27 / 36.10 / 68.92 |
+
+The two official columns come from `baseline_summary.csv`: 20 seeds on the full dataset. The last two come from `improvement/v8_0/`: a single 20/80 split, three evaluation seeds, matched normalisation. **Absolute values of the two protocols must not be subtracted**; the table only confirms direction and order of magnitude, and V8.0's gains hold within the matched protocol only.
+
+The first version of T01 read `T1_clevr4_e1_origin_runs.csv` without filtering on `method`, averaging `clip_origin` together with `off`; color's CLIP NMI was inflated to 44.84 (0.96 from `clip_origin` alone, 0.69 with the official 20 seeds). Cards few-shot was nan because the referenced smoke file covers clustering only. Both are replaced by the official summary table.
+
 **Main table.** Re-aggregating the 432 raw records gives +2.835 NMI and +1.022 few-shot on CLEVR4, +7.520 / +1.342 on Cards, matching the unified protocol.
 
-**Table 1. V8.0 minus matched_full (percentage points)**
+**Table 2. V8.0 minus matched_full (percentage points)**
 
 | Condition | M→k | Clustering NMI | Clustering ACC | Few-shot ACC |
 |---|---|---|---|---|
@@ -55,7 +71,7 @@ Both metrics rise on both datasets, five conditions are positive on both, and co
 
 ## 4 What compression costs
 
-Comparing `full_white` (full width + centring + whitening) with `synth_white` (V8.0), the only difference is width:
+Comparing `full_white` (full width + centring + whitening) with `synth_white` (V8.0), more than width differs: the synthesised basis projects the M-wide response onto k reconstructed coordinates, and normalisation also runs on those coordinates. The table below is the cost of the whole compression path, not a pure width effect:
 
 | Dataset | Metric | Full | Synthesised | Difference |
 |---|---|---|---|---|
@@ -70,40 +86,45 @@ The +2.835 / +7.520 in the main table therefore come from spectral calibration; 
 
 ## 5 Same-budget controls
 
-The two randomised controls use V8.0's rank k and follow the same normalisation and calibration protocol:
+Three controls use V8.0's rank k and follow the same normalisation and calibration protocol:
 
-- `random_text`: draw k of the M text bases at random and project, through the frozen VRN compensation and spectral calibration;
-- `random_orth`: apply a random orthonormal k-frame to the full response, with native task normalisation and the same calibration.
+- `random_text`: draw k of the M text bases at random and project through the frozen VRN compensation; the base transform carries no calibration (`spectral=False`, `calibrated=False`), so "no cal." means zero calibrations and "whitened" exactly one;
+- `random_orth`: apply a random orthonormal k-frame to the full response, row-L2 normalise for clustering, and for few-shot use the frozen calibration mean mu with reconstructed-coordinate normalisation, the same formula as the `pca` branch, mu fitted on the calibration split only;
+- every record carries `n_calibrations` (0 or 1), so the count is verifiable from the data.
 
-Five selection seeds each; means over selection seeds (Table 2, Figure 6).
+Five selection seeds each; means over selection seeds (Table 3, Figure 6).
 
-Neither the V8.0 reference nor the PCA baseline is read from elsewhere: both are fitted inside the control script, in the same process (`run_v8_controls.py`, arms `anchor` and `pca`), on the same split, at the same k, with the same normalisation and the same `SpectralCalibration(alpha=.25)`; deterministic, no selection seed. All five columns of Table 2 come from one run, so no difference crosses a process or an implementation.
+Neither the V8.0 reference nor the PCA baseline is read from elsewhere: both are fitted inside the control script, in the same process (`run_v8_controls.py`, arms `anchor` and `pca`), on the same split, at the same k, with the same normalisation and the same `SpectralCalibration(alpha=.25)`; deterministic, no selection seed. All five columns of Table 3 come from one run, so no difference crosses a process or an implementation.
 
 `pca` calls the frozen `choose_basis(method='pca')`: `eigh(f.T@f/len(f))` without subtracting the mean, i.e. strict uncentred PCA, keeping the top k directions at the same k as `anchor` (`run_v8_synthesis.py` asserts `models['anchor'].rank == models['pca'].rank`). It is PCA of the response matrix, not of raw CLIP features, and its few-shot normaliser is the `pca` branch (a different formula from the `anchor` branch), as frozen.
 
-Five of the six conditions match the frozen records exactly (difference 0.000). Texture is the exception: `anchor` +0.058, `pca` +0.339, again from eigenvector branching in the degenerate spectrum between NumPy 1.26.4 and 2.3.5. The texture row of Table 2 therefore uses the in-process values and is not mixed with the frozen records.
+Five of the six conditions match the frozen records exactly (difference 0.000). Texture is the exception (`anchor` +0.058, `pca` +0.339). The gap appears only in the degenerate spectrum; the most plausible source is that the two NumPy versions pick different eigenvectors for near-zero eigenvalues, but this was not re-run version by version, so it is not asserted as the only cause. The texture row therefore uses in-process values only.
 
-**Table 2. V8.0 minus same-budget control, NMI (percentage points)**
+The reference arms no longer re-apply `row_unit` after the frozen `transform`, which already row-normalises the clustering output. Apart from count's `pca` clustering value moving by +0.03 (KMeans input back on the float32 path), the other eleven reference values are unchanged. The random orthogonal arm also changed order: whitening is fitted on the raw projected coordinates and the single row L2 normalisation runs afterwards, matching the frozen reference path and the six-arm ablation; the two whitened columns therefore widen, while the uncalibrated columns are unchanged.
+
+**Correction.** The first version of the script had three defects: the base transform already applied one spectral calibration, so "no cal." was calibrated once and "whitened" twice; `random_orth` few-shot normalised each pool with its own mean; and the reference arms double-normalised rows. Old records, table and figure are kept in `v8_controls_legacy/` for traceability only. After the fix the "no cal." column drops systematically, so the gaps to V8.0 widen; the direction is unchanged.
+
+**Table 3. V8.0 minus same-budget control, NMI (percentage points)**
 
 | Condition | random_text, no cal. | random_text, whitened | random_orth, no cal. | random_orth, whitened | Same-budget PCA |
 |---|---|---|---|---|---|
-| color | +2.45 | +3.30 | +5.95 | +3.79 | −0.15 |
-| shape | +5.46 | +2.67 | +12.03 | +5.67 | +0.07 |
-| texture | −0.23 | **−1.08** | +3.26 | +3.73 | +1.35 |
-| count | +0.94 | +2.48 | +0.55 | +1.62 | −0.03 |
-| number | +7.56 | +5.67 | +12.70 | +4.24 | −0.17 |
-| suits | +5.34 | +4.19 | +3.42 | +1.69 | −0.04 |
-| **CLEVR4** | +2.16 | +1.84 | +5.45 | +3.70 | **+0.31** |
-| **Cards** | +6.45 | +4.93 | +8.06 | +2.96 | **−0.11** |
+| color | +3.94 | +2.45 | +5.95 | +13.17 | −0.15 |
+| shape | +13.25 | +5.46 | +12.04 | +17.14 | +0.07 |
+| texture | +0.94 | **−0.23** | +3.26 | +3.22 | +1.35 |
+| count | **−0.14** | +0.94 | +0.53 | +3.26 | −0.06 |
+| number | +13.92 | +7.56 | +12.70 | +17.84 | −0.17 |
+| suits | +7.19 | +5.34 | +3.42 | +21.06 | −0.04 |
+| **CLEVR4** | +4.50 | +2.16 | +5.44 | +9.20 | +0.30 |
+| **Cards** | +10.55 | +6.45 | +8.06 | +19.45 | −0.11 |
 
-1. Against random orthogonal projection V8.0 wins on all six conditions under both calibration settings (+0.55 to +12.70), without exception.
-2. Against a same-budget random text basis it wins five of six. Texture is the exception (−0.23 / −1.08); there the random text basis varies by 2.1–2.2 across selection seeds, wider than the gap, and texture is the weakest condition overall (original-width NMI 10.59).
-3. Against the same-budget PCA it is essentially tied: CLEVR4 +0.31 NMI and +0.14 few-shot, Cards −0.11 and +0.00; four of the six conditions are negative and only texture is clearly positive (+1.35 NMI, +0.39 few-shot).
-4. Seed-to-seed spread is not negligible (clustering NMI): up to 3.58 for random orthogonal projection, 0.72–2.21 for random text bases. A single random draw would not support any conclusion.
+1. Against random orthogonal projection all 24 cells (6 conditions x 2 calibration settings x 2 metrics) are positive, +0.29 to +21.06 (NMI +0.53 to +21.06), without exception.
+2. Against a same-budget random text basis, 10 of 12 NMI cells are positive; the two negatives are texture whitened (−0.23) and count uncalibrated (−0.14), both inside the seed spread (2.21 / 0.84). All 12 few-shot cells are positive.
+3. Against the same-budget PCA it is essentially tied: CLEVR4 +0.30 NMI and +0.14 few-shot, Cards −0.11 and +0.00; four of the six conditions are negative and only texture is clearly positive (+1.35 NMI, +0.39 few-shot).
+4. Seed-to-seed spread is not negligible (clustering NMI): up to 4.23 for random orthogonal projection, 0.72–2.35 for random text bases. A single draw would not support any conclusion.
 
 Conclusion: V8.0's advantage is that it clearly beats random subspaces, not that it beats same-budget PCA. This agrees with Section 9, where mean anchoring failed the 0.5 gate; the two pieces of evidence point to the same judgement.
 
-Method difference: `random_text` runs entirely through the frozen pipeline (including VRN text-group compensation) and is the more comparable control; `random_orth` has no text bases to define its axes and uses native normalisation instead, as recorded in `v8_controls/*/meta.json`.
+Method difference: `random_text` runs entirely through the frozen pipeline (including VRN text-group compensation) and is the more comparable control; `random_orth` has no text bases to define its axes, so its normalisation follows the frozen calibration-mean protocol but still differs from the VRN path, as recorded in `v8_controls/*/meta.json`.
 
 ## 6 Spectral-calibration ablation
 
@@ -116,9 +137,9 @@ At alpha = 0 the whitening operator reduces to the identity, so "centring only" 
 
 No frozen code is modified: all six arms call the existing `SynthesisCandidate`, `ResponseCandidate` and `SpectralCalibration`, and the alpha = 0 arm only rebuilds the operator with `SpectralCalibration.fit(z, alpha=0)`, because the frozen interface exposes `spectral=True/False` and no alpha.
 
-**Self-check.** `synth_white` matches `anchor` bit-for-bit on 17 of the 18 clustering rows, the exception being texture's seed 1 (0.175: 14.661 vs 14.486). `full_none` matches `matched_full` on 14 rows, the other four differing by −0.103 to +0.022 (number seed 0 −0.103, count seed 1 +0.022, shape seed 2 −0.015, suits seed 0 −0.008). The residuals come from floating-point evaluation order between the two code paths and from eigenvector branching in degenerate subspaces; all are below 0.2, none changes the ordering of any condition, and none affects the six-arm comparison (one script, one process, one split) or the main table (frozen records only). The only visible effect on Table 3 is texture sitting 0.06 above Table 1's v8 column, or 0.014 aggregated into the CLEVR4 mean.
+**Self-check.** `synth_white` matches `anchor` bit-for-bit on 17 of the 18 clustering rows, the exception being texture's seed 1 (0.175: 14.661 vs 14.486). `full_none` matches `matched_full` on 14 rows, the other four differing by −0.103 to +0.022 (number seed 0 −0.103, count seed 1 +0.022, shape seed 2 −0.015, suits seed 0 −0.008). The residuals come from floating-point evaluation order between the two code paths and from eigenvector branching in degenerate subspaces; all are below 0.2, none changes the ordering of any condition, and none affects the six-arm comparison (one script, one process, one split) or the main table (frozen records only). The only visible effect on Table 4 is texture sitting 0.06 above Table 2's v8 column, or 0.014 aggregated into the CLEVR4 mean.
 
-**Table 3. Ablation results (criteria equally weighted)**
+**Table 4. Ablation results (criteria equally weighted)**
 
 | Arm | CLEVR4 NMI | CLEVR4 few-shot | Cards NMI | Cards few-shot |
 |---|---|---|---|---|
@@ -129,7 +150,7 @@ No frozen code is modified: all six arms call the existing `SynthesisCandidate`,
 | synth / centring | 51.351 | 55.867 | 33.447 | 45.799 |
 | synth / centring+whitening | 53.883 | 57.099 | 36.783 | 47.830 |
 
-**Table 4. Contribution of the two sub-steps (percentage points)**
+**Table 5. Contribution of the two sub-steps (percentage points)**
 
 | Dataset | Metric | Centring | Whitening |
 |---|---|---|---|
@@ -145,24 +166,24 @@ No frozen code is modified: all six arms call the existing `SynthesisCandidate`,
 3. So "the gain mainly comes from whitening" holds for CLEVR4 clustering and for few-shot on both datasets, but not for Cards clustering.
 4. The synthesis-versus-full-width gap stays within one point at all three calibration levels (−0.09 / −0.11, +0.09 / −1.14, −0.56 / −0.53), consistent with Section 4.
 
-Environment note: `full_white` (eigendecomposition of a 108-dimensional covariance) differs from the frozen record by 0.053 on color's seed 0. NumPy 1.26.4 and member 3's 2.3.5 return different eigenvectors within the near-zero-eigenvalue subspace, and alpha = 0.25 < 1 amplifies small-eigenvalue directions. It appears only in a control arm; `anchor` and `matched_full` reproduce exactly, and all six arms come from one process.
+Environment note: `full_white` (eigendecomposition of a 108-dimensional covariance) differs from the frozen record by 0.053 on color's seed 0. The gap sits in the degenerate part of the spectrum; one explanation consistent with the data is that NumPy 1.26.4 and member 3's 2.3.5 return different eigenvectors for near-zero eigenvalues and alpha = 0.25 < 1 amplifies those directions. This was not re-run version by version, so it is not asserted as the only cause. It appears only in a control arm; `anchor` and `matched_full` reproduce exactly, and all six arms come from one process.
 
 ## 7 Few-shot by shot count
 
-**Table 5. V8.0 minus matched_full on few-shot accuracy (percentage points)**
+**Table 6. V8.0 minus matched_full on few-shot accuracy (percentage points)**
 
 | Dataset | 1-shot | 5-shot | 10-shot |
 |---|---|---|---|
 | CLEVR4 | +2.493 | +0.771 | −0.198 |
 | Cards | +6.345 | −1.062 | −1.258 |
 
-The gain concentrates in 1-shot: CLEVR4's 1-shot improvement is 3.2 times its 5-shot one and 10-shot turns negative; Cards is negative at both 5 and 10 shots. With fewer samples the probe must rely on the geometry of the features themselves, which is what calibration improves; with more samples it can fit scale differences on its own and the marginal benefit disappears.
+The gain concentrates in 1-shot: CLEVR4's 1-shot improvement is 3.2 times its 5-shot one, which is still positive at +0.77, and only 10-shot turns negative; Cards is negative at both 5 and 10 shots. With fewer samples the probe must rely on the geometry of the features themselves, which is what calibration improves; with more samples it can fit scale differences on its own and the marginal benefit disappears.
 
 Wording must therefore be limited to the 1-shot setting, not "few-shot performance improves".
 
 ## 8 Sensitivity to the threshold
 
-**Table 6. tau sweep**
+**Table 7. tau sweep**
 
 | Dataset | tau = 0.95 | tau = 0.97 | tau = 0.99 | Retained share, 0.95→0.99 |
 |---|---|---|---|---|
@@ -182,7 +203,7 @@ From member 3's V7.10 three-split experiment; verified here, not rerun (`t07_bud
 | Adaptive vs fixed allocation, equal total width | +0.324 | +0.750 | not met |
 | Mean anchoring vs strict uncentred PCA | +0.337 | +0.023 | not met |
 
-Neither reaches the gate fixed before the runs, so we claim neither that adaptive allocation beats fixed allocation nor that mean anchoring beats classical PCA. Mean anchoring remains a frozen reference implementation, not a demonstrated novelty. The second row and the PCA column of Table 2 come from different run batches (V7.10 three splits vs the V8.0 frozen records); same order of magnitude, same direction.
+Neither reaches the gate fixed before the runs, so we claim neither that adaptive allocation beats fixed allocation nor that mean anchoring beats classical PCA. Mean anchoring remains a frozen reference implementation, not a demonstrated novelty. The second row and the PCA column of Table 3 come from different run batches (V7.10 three splits vs the V8.0 frozen records); same order of magnitude, same direction.
 
 The three splits are overlapping splits of the same samples, not three independent datasets and not replicate confidence intervals.
 
@@ -190,9 +211,9 @@ The three splits are overlapping splits of the same samples, not three independe
 
 Single-threaded CPU, batch 1 / 256 / full, 3 warm-ups and 7 repeats, median. Device: Intel i7-14650HX (16C/24T), 15.7 GB, Windows 10 (10.0.26300); Python 3.10.11 / NumPy 1.26.4 / PyTorch 2.14.1 / scikit-learn 1.5.2; full record in `t10_environment.json`.
 
-Baseline `native_fitmean` (calibration mean, native width) differs from V8.0 in two steps: no compression and no spectral calibration. Table 7 therefore times the whole V8.0 representation build against the full-width build, not the saving from compression alone; the compression-only part is the projection rows of Table 8. Timings exclude encoder inference, file I/O, calibration fitting and downstream training. The "full batch" rows in `t10_efficiency.csv` carry the actual sample count (8425 for CLEVR4, 6424 for Cards).
+Baseline `native_fitmean` (calibration mean, native width) differs from V8.0 in two steps: no compression and no spectral calibration. Table 8 therefore times the whole V8.0 representation build against the full-width build, not the saving from compression alone; the compression-only part is the projection rows of Table 9. Timings exclude encoder inference, file I/O, calibration fitting and downstream training. The "full batch" rows in `t10_efficiency.csv` carry the actual sample count (8425 for CLEVR4, 6424 for Cards).
 
-**Table 7. Measured speed-up at full batch (> 1 means V8.0 is faster)**
+**Table 8. Measured speed-up at full batch (> 1 means V8.0 is faster)**
 
 | Condition | Pure projection | Clustering representation | Few-shot representation |
 |---|---|---|---|
@@ -208,9 +229,9 @@ Baseline `native_fitmean` (calibration mean, native width) differs from V8.0 in 
 3. The clustering representation is clearly faster only on shape (1.69), flat or slower elsewhere. That path adds a k×k spectral transform plus row L2 normalisation after the projection, and at small k (33 / 21 / 14 / 17) this fixed cost exceeds the projection saving.
 4. Single-sample inference is slower in all 18 combinations (0.13–0.47), since every call pays the fixed spectral transform and normalisation.
 
-Clustering pay-off is however large the projection saving is minus the fixed per-call cost, so a single speed-up cannot explain a cross-machine disagreement. A second run decomposes it (`components.csv`, same cache, split and operators, single thread, 2 warm-ups, 7 repeats, full-batch medians):
+Whether clustering pays off comes down to the projection saving minus the fixed per-call cost, so a single speed-up cannot explain a cross-machine disagreement. A second run decomposes it (`components.csv`, same cache, split and operators, single thread, 2 warm-ups, 7 repeats, full-batch medians):
 
-**Table 8. Clustering path, time per stage (full batch, ms)**
+**Table 9. Clustering path, time per stage (full batch, ms)**
 
 | Condition | Native baseline | Full-width projection | k-width projection | After normalisation | Spectral calibration | Shipped path | Projection gain | Net speed-up |
 |---|---|---|---|---|---|---|---|---|
@@ -223,9 +244,9 @@ Clustering pay-off is however large the projection saving is minus the fixed per
 
 The projection itself does get faster (1.93–6.23×, following 1 − k/M), but `api_nocal` still costs 2.1–2.8× the k-width matmul, because that stage is float64 round-trips plus row normalisation, whose cost scales with k and not with M; calibration adds another 0.5–6.7 ms. Net speed-up is projection gain divided by (1 + normalisation/projection + calibration/projection), and only shape (6.23× projection gain) and color (3.56×) keep a positive margin.
 
-That also explains the disagreement with member 3's Linux run (five clustering conditions faster there). The projection gains are of the same order on both machines; what differs is the ratio of fixed per-call cost to the k-width matmul (2.1–2.8 here, lower there), so the same frozen code lands above 1. Neither number is wrong: the fixed overhead simply weighs differently on the two machines, which is why efficiency must be reported with device, versions and implementation path.
+The disagreement with member 3's Linux run (five clustering conditions faster there) has a plausible explanation from this decomposition: the projection gains are of the same order on both machines, while the ratio of normalisation cost to the k-width matmul differs (2.1–2.8 here, lower there), so the same frozen code lands above 1. That is one explanation consistent with the data; the same decomposition was not run on both machines, and compiler, thread library and NumPy version may also contribute, so the gap is not attributed to a single cause. What can be said is that neither number is wrong: the fixed overhead simply weighs differently, which is why efficiency must be reported with device, versions and implementation path.
 
-The 1.51–4.63 few-shot range is not all projection either: the native baseline takes a row standard deviation over the full width (cost proportional to M) while V8.0 takes it over k, so that term shrinks with M/k as well.
+The 1.51–4.26 few-shot range is not all projection either: the native baseline takes a row standard deviation over the full width (cost proportional to M) while V8.0 takes it over k, so that term shrinks with M/k as well.
 
 Three layers must stay apart: theoretical compute (1 − k/M, definite); measured representation-construction time (the table, sensitive to the absolute size of k and to implementation overhead); end-to-end time (not measured, excludes the encoder, cannot be extrapolated). The same applies to memory: the synthesised basis and two spectral matrices add O(kd) + O(k²), so a reduced projection cost does not imply a proportional reduction in whole-system memory.
 
@@ -238,7 +259,7 @@ At a 50% budget no method reliably beat random across the four CLEVR4 conditions
 Yes, but keep the two apart: compression costs 0.56 / 0.53 NMI and 0.07 / 0.93 few-shot, while both metrics rise against the uncalibrated full-width baseline (+2.835 / +1.022, +7.520 / +1.342). The gain comes from spectral calibration.
 
 **(3) What does each component do?**
-Calibration delivers performance, synthesis delivers compression. Whitening contributes +1.09 to +2.29 on few-shot and +3.18 on CLEVR4 clustering; centring contributes +5.35 on Cards clustering, +0.23 on CLEVR4 clustering and nothing on few-shot; synthesis costs 0.07–0.93 against full width. Synthesis is also not arbitrary compression: it wins on all six conditions against random orthogonal projection and on five of six against a random text basis, but ties with same-budget PCA (+0.31 / −0.11). At a given budget it clearly beats random subspaces and sits at the PCA level.
+Calibration delivers performance, synthesis delivers compression, and their relative weights depend on dataset and task. Whitening contributes +1.09 to +2.29 on few-shot and +3.18 on CLEVR4 clustering; centring contributes +5.35 on Cards clustering, +0.23 on CLEVR4 clustering and nothing on few-shot; synthesis costs 0.07–0.93 against full width. Synthesis is also not arbitrary compression: all 24 cells beat random orthogonal projection and 10 of 12 NMI cells beat a random text basis (the negatives sit inside seed spread), but it ties with same-budget PCA (+0.30 / −0.11). At a given budget it clearly beats random subspaces and sits at the PCA level; a stable independent accuracy advantage is not demonstrated.
 
 **(4) Why is the gain concentrated in 1-shot?**
 With fewer samples the probe cannot compensate for scale and anisotropy, so the geometry improved by calibration acts directly on the boundary; at 5–10 shots it can fit scale differences and the marginal benefit vanishes or turns negative (Cards −1.06 / −1.26). Cards' few-shot mean stays positive because +6.35 at 1-shot covers the losses at the other two settings.
@@ -247,12 +268,12 @@ With fewer samples the probe cannot compensate for scale and anisotropy, so the 
 Neither reaches the gate (+0.324 / +0.750 and +0.337 / +0.023 against 0.5 / 0.5), so no advantage and no significance is claimed. Mean anchoring stays as a frozen reference, without a claim of superiority over classical PCA.
 
 **(6) Where does it actually speed up?**
-In batched settings, pure projection (four of six conditions, 1.22–3.92) and few-shot representation (all six, 1.51–4.26); clustering representation only clearly on shape (1.69), 0.58–1.02 elsewhere (color 1.02, essentially flat) because fixed per-call cost eats the projection gain (Table 8); single-sample inference slower everywhere (0.13–0.47); end-to-end not measured. The applicable regime is batched, with a few-shot downstream task.
+In batched settings, pure projection (four of six conditions, 1.22–3.92) and few-shot representation (all six, 1.51–4.26); clustering representation only clearly on shape (1.69), 0.58–1.02 elsewhere (color 1.02, essentially flat), most plausibly because fixed per-call cost eats the projection gain (Table 9); single-sample inference slower everywhere (0.13–0.47); end-to-end not measured. The applicable regime is batched, with a few-shot downstream task.
 
 **(7) Limitations**
-1. The performance gain comes mainly from spectral calibration, a classical technique, not a new representation-learning mechanism; same-budget PCA ties with V8.0 (+0.31 / −0.11), and an independent contribution from mean anchoring does not appear under this protocol either.
+1. The performance gain comes mainly from spectral calibration, a classical technique, not a new representation-learning mechanism; the split between centring and partial whitening depends on dataset and task (CLEVR4 clustering relies on whitening, Cards clustering on centring). Same-budget PCA ties with V8.0 (+0.30 / −0.11), and an independent contribution from mean anchoring does not appear under this protocol either.
 2. Compression is a net loss (0.07–0.93) with a clear direction; "compression improves accuracy" cannot be claimed.
-3. count is negative on both NMI and few-shot; texture is negative against the same-budget random text basis.
+3. count is negative on both NMI and few-shot; against the random text basis there are two slight negatives (texture whitened −0.23, count uncalibrated −0.14), both inside seed spread.
 4. The few-shot gain is concentrated in 1-shot; Cards is negative at 5 and 10 shots.
 5. Efficiency is environment-dependent: the clustering pay-off is set by projection gain against the fixed per-call cost (ratio 2.1–2.8 here, hence most conditions slower), single-sample inference never speeds up, and end-to-end time was not measured.
 6. Only descriptive statements are supported: three evaluation seeds, no significance test, a single 20/80 split rather than the official protocol, and a strong tau–budget coupling that makes sensitivity analysis and equal-budget control non-interchangeable.
@@ -261,14 +282,14 @@ In batched settings, pure projection (four of six conditions, 1.22–3.92) and f
 
 | Item | Content | File |
 |---|---|---|
-| Table 1 | Main results | `v8_summary/t03_v8_main.csv` |
-| Table 2 | Same-budget controls | `t05_controls_same_budget.csv` |
-| Tables 3–4 | Spectral ablation | `t06_ablation.csv` |
-| Table 5 | Per-shot | `t08_shots.csv` |
-| Table 6 | Threshold sensitivity | `t09_sensitivity.csv` |
-| Table 7 | Efficiency | `t10_efficiency.csv`, `t10_environment.json` |
-| Table 8 | Clustering path by stage | `v8_efficiency/components.csv` |
-| — | Reproduction check | `t01_reproduction.csv` |
+| Table 1 | Reproduction check | `v8_summary/t01_reproduction.csv` |
+| Table 2 | Main results | `v8_summary/t03_v8_main.csv` |
+| Table 3 | Same-budget controls | `t05_controls_same_budget.csv` |
+| Tables 4–5 | Spectral ablation | `t06_ablation.csv` |
+| Table 6 | Per-shot | `t08_shots.csv` |
+| Table 7 | Threshold sensitivity | `t09_sensitivity.csv` |
+| Table 8 | Efficiency | `t10_efficiency.csv`, `t10_environment.json` |
+| Table 9 | Clustering path by stage | `v8_efficiency/components.csv` |
 | — | Round-1 exploration | `t02_round1_exploration.csv` |
 | — | Compression | `t04_compression.csv` |
 | — | Equal-budget control | `t07_budget_control.csv` |
@@ -279,4 +300,4 @@ In batched settings, pure projection (four of six conditions, 1.22–3.92) and f
 | Figure 8 | Threshold sensitivity | `fig8_sensitivity.png` |
 | Figure 9 | Efficiency | `fig9_efficiency.png` |
 
-Figures 1–3 (workflow, dimensionality schematic, performance deltas) come from the method chapter and are numbered by member 5. Figure 4 overlaps Figure 2 in content; keep one when integrating. The three round-1 figures (`figures/`) illustrate the motivation and are not mixed into this chapter.
+Figures 1–3 (workflow, dimensionality schematic, performance deltas) come from the method chapter and are numbered by member 5. Figure 4 overlaps Figure 2 in content; keep one when integrating. The three round-1 figures (`figures/`) illustrate the motivation and are not mixed into this chapter; English-labelled versions of the same three are in `figures_en/`.

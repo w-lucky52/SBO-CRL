@@ -7,10 +7,12 @@
 | 路径 | 内容 |
 |---|---|
 | `v8_ablation/` | 六臂谱校准消融，6 条件 × 72 条 = 432 条逐种子记录 |
-| `v8_controls/` | 同维度随机对照两组（random_text / random_orth × 无校准 / 白化），各 5 个选择种子；另加 `anchor`（V8.0）与 `pca`（严格未中心化 PCA）两个确定性参考臂，四个臂同脚本、同进程、同划分、同 k、同谱校准。6 条件 × 264 条 = 1584 条 |
+| `v8_controls/` | 同维度随机对照两组（random_text / random_orth × 无校准 / 白化），各 5 个选择种子；另加 `anchor`（V8.0）与 `pca`（严格未中心化 PCA）两个确定性参考臂，四个臂同脚本、同进程、同划分、同 k、同归一化、同谱校准。6 条件 × 264 条 = 1584 条，每行带 `n_calibrations`（0/1） |
+| `v8_controls_legacy/` | 修正前的对照记录（1584 条）与旧 `t05`、旧 `fig6`。三处缺陷见报告第 5 节：基础转换自带一次校准、`random_orth` 少样本各池自用均值、参考臂重复行归一化；另有一处顺序问题：随机正交臂的白化应在原始投影坐标上拟合、行归一只做一次。只作追溯，不得引用 |
 | `v8_efficiency/` | 单线程 CPU 计时 1134 条（`timings.csv`）与分项拆解 1260 条（`components.csv`），含两个 `meta.json` |
-| `v8_summary/` | 十张最终表 `t01`–`t10` 与 `t10_environment.json`（表 8 的分项数据在 `v8_efficiency/components.csv`） |
-| `v8_figures/` | 六张新图 `fig4`–`fig9`（PNG，英文标注） |
+| `v8_summary/` | 十张最终表 `t01`–`t10` 与 `t10_environment.json`（表 9 的分项数据在 `v8_efficiency/components.csv`） |
+| `v8_figures/` | 六张新图 `fig4`–`fig9`（PNG，英文标注，300 dpi） |
+| `figures/`、`figures_en/` | 第一轮探索三图，中文标注版与英文标注版各一套（200 dpi） |
 | `v8_report/` | 中英文结果与分析章节 |
 | `v8_scripts/` | 汇总与绘图脚本 |
 
@@ -21,6 +23,8 @@
 - `experiment_results/experiments/v8_scripts/summarize.py` —— 生成 t01–t10
 - `experiment_results/experiments/v8_scripts/benchmark_components.py` —— 生成 `components.csv`（效率分项）
 - `experiment_results/experiments/v8_scripts/figures_v8.py` —— 生成 fig4–fig9
+- `experiment_results/experiments/scripts/figures.py` —— 生成第一轮三图（中文标注）
+- `experiment_results/experiments/scripts/figures_en.py` —— 同一份数据出英文标注版，写入 `figures_en/`
 
 两个评测脚本是新增文件，不改冻结代码：六臂与对照组都走现有 `SynthesisCandidate` / `ResponseCandidate` / `SpectralCalibration`；α = 0 臂用 `SpectralCalibration.fit(z, alpha=0)` 重建算子（冻结接口只暴露 `spectral=True/False`，没有 α 参数）。
 
@@ -58,11 +62,31 @@ cd ..\experiment_results\experiments\v8_scripts
 
 评测脚本的输出目录必须事先不存在（`exist_ok=False`，防误覆盖）；`benchmark_v8.py` 允许已存在，重跑会覆盖 `timings.csv`。以上是 cmd 交互写法，存成 `.bat` 时把 `%c` 写成 `%%c`；不能用 PowerShell 跑（`for %c in (...)` 是 cmd 语法）。
 
+重跑对照前若要保留旧数，先把 `v8_controls/` 改名存档；本轮修正版与旧版的差异见报告第 5 节"修正说明"。
+
+`t01_reproduction.csv` 直接读 `experiment_results/baseline/baseline_summary.csv`（官方 20 种子、完整数据集），不再从 `runs/T1_*.csv` 混算；V8.0 匹配协议的行取自 `improvement/v8_0/`，两套协议在 `protocol` 列分开。
+
 ## 三条必须带上的口径
 
 1. **主实验不重跑。** 主表只用 `v8_0/results/` 的 432 条原始记录，本轮只新增补充对照、消融、效率与图表。
 2. **V7.8 历史数据不能与 V8.0 主实验混用。** 历史消融与随机对照单独报告，出自 `v8_0/v79_ablation/`、`v710_budget/`。
 3. **效率数字必须连设备与版本报。** 本机 i7-14650HX / 15.7 GB / Windows 10（10.0.26300），Python 3.10.11 / NumPy 1.26.4 / PyTorch 2.14.1 / scikit-learn 1.5.2；与成员3 的 Linux 结果不同，原因见报告第 10 节。
+
+## 表与文件
+
+| 编号 | 内容 | 文件 |
+|---|---|---|
+| 表 1 | 复现（官方 20 种子 + V8.0 匹配） | `v8_summary/t01_reproduction.csv` |
+| 表 2 | 主结果 | `t03_v8_main.csv` |
+| 表 3 | 同维度对照 | `t05_controls_same_budget.csv` |
+| 表 4、5 | 谱校准消融 | `t06_ablation.csv` |
+| 表 6 | 分 shot | `t08_shots.csv` |
+| 表 7 | 阈值敏感性 | `t09_sensitivity.csv` |
+| 表 8 | 计算效率 | `t10_efficiency.csv`、`t10_environment.json` |
+| 表 9 | 聚类路径分项耗时 | `v8_efficiency/components.csv` |
+| — | 第一轮探索 | `t02_round1_exploration.csv` |
+| — | 维度压缩 | `t04_compression.csv` |
+| — | 等预算对照 | `t07_budget_control.csv` |
 
 ## 与既有材料的关系
 
