@@ -89,7 +89,7 @@ The +2.835 / +7.520 in the main table therefore come from spectral calibration; 
 Three controls use V8.0's rank k and follow the same normalisation and calibration protocol:
 
 - `random_text`: draw k of the M text bases at random and project through the frozen VRN compensation; the base transform carries no calibration (`spectral=False`, `calibrated=False`), so "no cal." means zero calibrations and "whitened" exactly one;
-- `random_orth`: apply a random orthonormal k-frame to the full response, row-L2 normalise for clustering, and for few-shot use the frozen calibration mean mu with reconstructed-coordinate normalisation, the same formula as the `pca` branch, mu fitted on the calibration split only;
+- `random_orth`: apply a random orthonormal k-frame to the full response, row-L2 normalise for clustering in the frozen order (a second normalisation follows the calibration on the whitened level only), and for few-shot use the frozen calibration mean mu with reconstructed-coordinate normalisation, the same formula as the `pca` branch, mu fitted on the calibration split only;
 - every record carries `n_calibrations` (0 or 1), so the count is verifiable from the data.
 
 Five selection seeds each; means over selection seeds (Table 3, Figure 6).
@@ -100,7 +100,9 @@ Neither the V8.0 reference nor the PCA baseline is read from elsewhere: both are
 
 Five of the six conditions match the frozen records exactly (difference 0.000). Texture is the exception (`anchor` +0.058, `pca` +0.339). The gap appears only in the degenerate spectrum; the most plausible source is that the two NumPy versions pick different eigenvectors for near-zero eigenvalues, but this was not re-run version by version, so it is not asserted as the only cause. The texture row therefore uses in-process values only.
 
-The reference arms no longer re-apply `row_unit` after the frozen `transform`, which already row-normalises the clustering output. Apart from count's `pca` clustering value moving by +0.03 (KMeans input back on the float32 path), the other eleven reference values are unchanged. The random orthogonal arm also changed order: whitening is fitted on the raw projected coordinates and the single row L2 normalisation runs afterwards, matching the frozen reference path and the six-arm ablation; the two whitened columns therefore widen, while the uncalibrated columns are unchanged.
+The reference arms no longer re-apply `row_unit` after the frozen `transform`, which already row-normalises the clustering output. Apart from count's `pca` clustering value moving by +0.03 (KMeans input back on the float32 path), the other eleven reference values are unchanged.
+
+The random orthogonal arm now follows the frozen order for clustering: projection, row L2 normalisation, spectral calibration, row L2 normalisation, with the second normalisation only on the whitened level; the uncalibrated level stops after the first step. The spectral operator is therefore fitted on already normalised representations, matching `synthesis.py` and the `calibrated=False` representation used by the six-arm ablation. The affected cells are the two `random_orth` whitened columns, whose clustering NMI gaps move from 13.17 / 17.14 / 3.22 / 3.26 / 17.84 / 21.06 back to 3.79 / 5.67 / 3.73 / 1.65 / 4.24 / 1.69; every other cell moves by 0.01 at most, because this version takes the row norm in float64 and casts to float32 as `_normalize` does, while the previous one normalised in float32, which flips the KMeans assignment of a few boundary points.
 
 **Correction.** The first version of the script had three defects: the base transform already applied one spectral calibration, so "no cal." was calibrated once and "whitened" twice; `random_orth` few-shot normalised each pool with its own mean; and the reference arms double-normalised rows. Old records, table and figure are kept in `v8_controls_legacy/` for traceability only. After the fix the "no cal." column drops systematically, so the gaps to V8.0 widen; the direction is unchanged.
 
@@ -108,19 +110,19 @@ The reference arms no longer re-apply `row_unit` after the frozen `transform`, w
 
 | Condition | random_text, no cal. | random_text, whitened | random_orth, no cal. | random_orth, whitened | Same-budget PCA |
 |---|---|---|---|---|---|
-| color | +3.94 | +2.45 | +5.95 | +13.17 | −0.15 |
-| shape | +13.25 | +5.46 | +12.04 | +17.14 | +0.07 |
-| texture | +0.94 | **−0.23** | +3.26 | +3.22 | +1.35 |
-| count | **−0.14** | +0.94 | +0.53 | +3.26 | −0.06 |
-| number | +13.92 | +7.56 | +12.70 | +17.84 | −0.17 |
-| suits | +7.19 | +5.34 | +3.42 | +21.06 | −0.04 |
-| **CLEVR4** | +4.50 | +2.16 | +5.44 | +9.20 | +0.30 |
-| **Cards** | +10.55 | +6.45 | +8.06 | +19.45 | −0.11 |
+| color | +3.94 | +2.45 | +5.95 | +3.79 | −0.15 |
+| shape | +13.25 | +5.46 | +12.03 | +5.67 | +0.07 |
+| texture | +0.94 | **−0.23** | +3.26 | +3.73 | +1.35 |
+| count | **−0.15** | +0.94 | +0.53 | +1.65 | −0.06 |
+| number | +13.92 | +7.56 | +12.69 | +4.24 | −0.17 |
+| suits | +7.19 | +5.34 | +3.42 | +1.69 | −0.04 |
+| **CLEVR4** | +4.49 | +2.16 | +5.44 | +3.71 | +0.30 |
+| **Cards** | +10.55 | +6.45 | +8.06 | +2.97 | −0.11 |
 
-1. Against random orthogonal projection all 24 cells (6 conditions x 2 calibration settings x 2 metrics) are positive, +0.29 to +21.06 (NMI +0.53 to +21.06), without exception.
-2. Against a same-budget random text basis, 10 of 12 NMI cells are positive; the two negatives are texture whitened (−0.23) and count uncalibrated (−0.14), both inside the seed spread (2.21 / 0.84). All 12 few-shot cells are positive.
+1. Against random orthogonal projection all 24 cells (6 conditions x 2 calibration settings x 2 metrics) are positive: NMI +0.53 to +12.69, few-shot +0.29 to +19.53, without exception.
+2. Against a same-budget random text basis, 10 of 12 NMI cells are positive; the two negatives are texture whitened (−0.23) and count uncalibrated (−0.15), both inside the seed spread (2.21 / 0.85). All 12 few-shot cells are positive.
 3. Against the same-budget PCA it is essentially tied: CLEVR4 +0.30 NMI and +0.14 few-shot, Cards −0.11 and +0.00; four of the six conditions are negative and only texture is clearly positive (+1.35 NMI, +0.39 few-shot).
-4. Seed-to-seed spread is not negligible (clustering NMI): up to 4.23 for random orthogonal projection, 0.72–2.35 for random text bases. A single draw would not support any conclusion.
+4. Seed-to-seed spread is not negligible (clustering NMI): up to 3.58 for random orthogonal projection, 0.72–2.35 for random text bases. A single draw would not support any conclusion.
 
 Conclusion: V8.0's advantage is that it clearly beats random subspaces, not that it beats same-budget PCA. This agrees with Section 9, where mean anchoring failed the 0.5 gate; the two pieces of evidence point to the same judgement.
 
@@ -137,7 +139,7 @@ At alpha = 0 the whitening operator reduces to the identity, so "centring only" 
 
 No frozen code is modified: all six arms call the existing `SynthesisCandidate`, `ResponseCandidate` and `SpectralCalibration`, and the alpha = 0 arm only rebuilds the operator with `SpectralCalibration.fit(z, alpha=0)`, because the frozen interface exposes `spectral=True/False` and no alpha.
 
-**Self-check.** `synth_white` matches `anchor` bit-for-bit on 17 of the 18 clustering rows, the exception being texture's seed 1 (0.175: 14.661 vs 14.486). `full_none` matches `matched_full` on 14 rows, the other four differing by −0.103 to +0.022 (number seed 0 −0.103, count seed 1 +0.022, shape seed 2 −0.015, suits seed 0 −0.008). The residuals come from floating-point evaluation order between the two code paths and from eigenvector branching in degenerate subspaces; all are below 0.2, none changes the ordering of any condition, and none affects the six-arm comparison (one script, one process, one split) or the main table (frozen records only). The only visible effect on Table 4 is texture sitting 0.06 above Table 2's v8 column, or 0.014 aggregated into the CLEVR4 mean.
+**Self-check.** `synth_white` matches `anchor` bit-for-bit on 17 of the 18 clustering rows, the exception being texture's seed 1 (0.175: 14.661 vs 14.486). `full_none` matches `matched_full` on 14 rows, the other four differing by −0.103 to +0.022 (number seed 0 −0.103, count seed 1 +0.022, shape seed 2 −0.015, suits seed 0 −0.008). The most likely explanation for the residuals is a different floating-point evaluation order between the two code paths, with eigenvector choice in degenerate subspaces as a further possible contributor (neither was verified item by item); all are below 0.2, none changes the ordering of any condition, and none affects the six-arm comparison (one script, one process, one split) or the main table (frozen records only). The only visible effect on Table 4 is texture sitting 0.06 above Table 2's v8 column, or 0.014 aggregated into the CLEVR4 mean.
 
 **Table 4. Ablation results (criteria equally weighted)**
 
@@ -161,10 +163,10 @@ No frozen code is modified: all six arms call the existing `SynthesisCandidate`,
 
 (Left of each pair: full width; right: synthesised.)
 
-1. The few-shot gain comes entirely from whitening. The centring increment stays within ±0.014 in all four pairs; whitening contributes +1.09 to +2.29.
+1. The few-shot gain comes mainly from whitening. The centring increment stays within ±0.014 in all four pairs; whitening contributes +1.09 to +2.29.
 2. For clustering the ordering reverses by dataset: CLEVR4 centring +0.23 and whitening +3.18; Cards centring +5.35 and whitening a further +2.72.
 3. So "the gain mainly comes from whitening" holds for CLEVR4 clustering and for few-shot on both datasets, but not for Cards clustering.
-4. The synthesis-versus-full-width gap stays within one point at all three calibration levels (−0.09 / −0.11, +0.09 / −1.14, −0.56 / −0.53), consistent with Section 4.
+4. Most synthesis-versus-full-width gaps stay within one point (no cal. −0.09 / −0.11, whitened −0.56 / −0.53); Cards with centring only is −1.14, just outside one point. Consistent with Section 4.
 
 Environment note: `full_white` (eigendecomposition of a 108-dimensional covariance) differs from the frozen record by 0.053 on color's seed 0. The gap sits in the degenerate part of the spectrum; one explanation consistent with the data is that NumPy 1.26.4 and member 3's 2.3.5 return different eigenvectors for near-zero eigenvalues and alpha = 0.25 < 1 amplifies those directions. This was not re-run version by version, so it is not asserted as the only cause. It appears only in a control arm; `anchor` and `matched_full` reproduce exactly, and all six arms come from one process.
 
@@ -180,6 +182,8 @@ Environment note: `full_white` (eigendecomposition of a 108-dimensional covarian
 The gain concentrates in 1-shot: CLEVR4's 1-shot improvement is 3.2 times its 5-shot one, which is still positive at +0.77, and only 10-shot turns negative; Cards is negative at both 5 and 10 shots. With fewer samples the probe must rely on the geometry of the features themselves, which is what calibration improves; with more samples it can fit scale differences on its own and the marginal benefit disappears.
 
 Wording must therefore be limited to the 1-shot setting, not "few-shot performance improves".
+
+**Non-converged records.** The `random_text` uncalibrated arm for number has 45 few-shot records, 5 of which hit the lbfgs iteration limit (four 1-shot, selection seeds 0/2/3/4; one 10-shot, selection seed 3). The records are kept as they are: none deleted, none replaced. Raising the iteration limit would change the fitting protocol, which was not done here; if it is added, it must run over all 45 records of that arm, not only the ones that warned.
 
 ## 8 Sensitivity to the threshold
 

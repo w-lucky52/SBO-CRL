@@ -14,12 +14,12 @@
   "rank": 43,
   "M": 318,
   "selection_seeds": 5,
-  "note": "base transform carries no calibration; level none = 0 calibrations, level white = 1 SpectralCalibration(alpha=.25) fitted on the calibration split in raw projected coordinates, row L2 applied once afterwards; random_orth uses the frozen calibration-mean normalisation (a = q^T 1/sqrt(M), mu fitted on the calibration split only); reference arms apply no extra row_unit",
+  "note": "frozen cluster order: projection -> row L2 (in prep) -> spectral calibration -> row L2 (only for level white); base transform carries no calibration, so level none = 0 calibrations and level white = 1 SpectralCalibration(alpha=.25) fitted on the pre-normalised calibration rows; random_orth uses the frozen calibration-mean normalisation (a = q^T 1/sqrt(M), mu fitted on the calibration split only); reference arms apply no extra row_unit",
   "revisions": [
     "base transform calibrated=False, spectral=False",
     "random_orth uses frozen calibration-mean normalisation",
     "cluster reference arms drop the duplicate row_unit",
-    "random_orth cluster: whitening fitted on raw coordinates, single row_unit afterwards"
+    "random_orth cluster: row L2 before calibration, second row_unit only after calibration (frozen order)"
   ],
   "n_clusters": 10
 }

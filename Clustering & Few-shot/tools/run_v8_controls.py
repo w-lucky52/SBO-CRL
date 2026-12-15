@@ -57,11 +57,18 @@ twice; (2) random_orth normalised the calibration and evaluation pools with
 their own statistics; (3) the cluster reference arms re-applied row_unit on top
 of the frozen transform.  The old records are kept under v8_controls_legacy/.
 
-A fourth point came out of review of this revision: the spectral operator must be
-fitted on the raw projected coordinates and the single row L2 normalisation
-applied afterwards, which is the order used by the frozen reference path and by
-the six-arm ablation. random_orth_prep therefore returns cluster rows unnormalised
-and 'run' applies row_unit exactly once.
+A fourth point came out of review of this revision and is now settled by reading
+the frozen code (synthesis.py: _normalize at 62-81, cluster operator fitted at
+113-116, transform_projected at 122-133). The frozen cluster path is
+
+    projection -> row L2 -> spectral calibration -> row L2
+
+so the operator is fitted on rows that are already L2-normalised, and the second
+normalisation runs only where a calibration was applied. random_orth_prep
+therefore returns float32 L2-normalised cluster rows (the same arithmetic as
+_normalize) and 'run' re-normalises cluster rows only for level 'white'; level
+'none' keeps the pre-normalised rows. The six-arm ablation fits its operators on
+the same pre-normalised 'calibrated=False' representation.
 """
 import argparse, csv, json, platform, sys, warnings
 from pathlib import Path
@@ -107,19 +114,24 @@ def random_text_prep(cand):
 def random_orth_prep(q, mu, M):
     """Frozen calibration-mean protocol applied to a random k-frame.
 
-    Cluster rows are returned unnormalised: the single row L2 normalisation is
-    applied once, in ``run``, next to every other arm. Few-shot rows use the
-    frozen calibration mean and the reconstructed-coordinate variance, the same
-    formula as the ``pca`` branch.
+    Cluster rows follow the frozen order: project, row L2 normalise (same
+    arithmetic as synthesis._normalize, float32 output), then the caller fits
+    ``SpectralCalibration`` on these rows and re-normalises after calibration.
+    Few-shot rows use the frozen calibration mean and the reconstructed-
+    coordinate variance, the same formula as the ``pca`` branch.
     """
     a = q.T @ np.ones(M) / np.sqrt(M)
 
     def prep(rows_, task):
         y = np.asarray(rows_, dtype=np.float64)
         if task == "cluster":
-            if not np.isfinite(y).all():
-                raise ValueError("nonfinite projection")
-            return y
+            d = np.linalg.norm(y, axis=1, keepdims=True)
+            if not np.isfinite(d).all() or np.any(d <= 0):
+                raise ValueError("invalid row norm")
+            z = (y / d).astype(np.float32)
+            if not np.isfinite(z).all():
+                raise ValueError("nonfinite normalization")
+            return z
         if task == "fewshot":
             proj = y @ a
             d = np.sqrt(np.maximum(np.sum(y ** 2, axis=1) - proj ** 2, 0.0) / (M - 1))
@@ -182,7 +194,11 @@ def run(a):
                             op = SpectralCalibration.fit(z_cal, alpha=.25)
                             H, n_cal = np.asarray(op.transform(z_eval)), 1
                         if task == "cluster":
-                            H = row_unit(H)
+                            # frozen order: projection -> row L2 (already in prep) ->
+                            # calibration -> row L2, the second step only where a
+                            # calibration actually ran
+                            if level == "white":
+                                H = row_unit(H)
                         else:
                             H = np.asarray(H, dtype=np.float32)
                         assert H.shape[1] == k, (family, task, H.shape, k)
@@ -209,17 +225,18 @@ def run(a):
             python=sys.version, numpy=np.__version__, torch=torch.__version__,
             sklearn=sklearn.__version__, platform=platform.platform(),
             rank=k, M=M, selection_seeds=a.selection_seeds,
-            note="base transform carries no calibration; level none = 0 calibrations, "
-                 "level white = 1 SpectralCalibration(alpha=.25) fitted on the "
-                 "calibration split in raw projected coordinates, row L2 applied once "
-                 "afterwards; random_orth uses the frozen calibration-mean "
-                 "normalisation (a = q^T 1/sqrt(M), mu fitted on the calibration "
-                 "split only); reference arms apply no extra row_unit",
+            note="frozen cluster order: projection -> row L2 (in prep) -> spectral "
+                 "calibration -> row L2 (only for level white); base transform carries "
+                 "no calibration, so level none = 0 calibrations and level white = 1 "
+                 "SpectralCalibration(alpha=.25) fitted on the pre-normalised calibration "
+                 "rows; random_orth uses the frozen calibration-mean normalisation "
+                 "(a = q^T 1/sqrt(M), mu fitted on the calibration split only); "
+                 "reference arms apply no extra row_unit",
             revisions=["base transform calibrated=False, spectral=False",
                        "random_orth uses frozen calibration-mean normalisation",
                        "cluster reference arms drop the duplicate row_unit",
-                       "random_orth cluster: whitening fitted on raw coordinates, "
-                       "single row_unit afterwards"],
+                       "random_orth cluster: row L2 before calibration, second row_unit "
+                       "only after calibration (frozen order)"],
             n_clusters=K), indent=2))
 
 

@@ -8,7 +8,7 @@
 |---|---|
 | `v8_ablation/` | 六臂谱校准消融，6 条件 × 72 条 = 432 条逐种子记录 |
 | `v8_controls/` | 同维度随机对照两组（random_text / random_orth × 无校准 / 白化），各 5 个选择种子；另加 `anchor`（V8.0）与 `pca`（严格未中心化 PCA）两个确定性参考臂，四个臂同脚本、同进程、同划分、同 k、同归一化、同谱校准。6 条件 × 264 条 = 1584 条，每行带 `n_calibrations`（0/1） |
-| `v8_controls_legacy/` | 修正前的对照记录（1584 条）与旧 `t05`、旧 `fig6`。三处缺陷见报告第 5 节：基础转换自带一次校准、`random_orth` 少样本各池自用均值、参考臂重复行归一化；另有一处顺序问题：随机正交臂的白化应在原始投影坐标上拟合、行归一只做一次。只作追溯，不得引用 |
+| `v8_controls_legacy/` | 最早一版对照记录（1584 条）与旧 `t05`、旧 `fig6`。三处缺陷见报告第 5 节：基础转换自带一次校准、`random_orth` 少样本各池自用均值、参考臂重复行归一化。只作追溯，不得引用。第二次修订只动 `random_orth` 的聚类归一化顺序：投影 → 行 L2 → 谱校准 → 行 L2（第二次仅白化组），与 `synthesis.py` 冻结路径一致；被替换的中间版本记录不再保存，可在 git 历史里查 |
 | `v8_efficiency/` | 单线程 CPU 计时 1134 条（`timings.csv`）与分项拆解 1260 条（`components.csv`），含两个 `meta.json` |
 | `v8_summary/` | 十张最终表 `t01`–`t10` 与 `t10_environment.json`（表 9 的分项数据在 `v8_efficiency/components.csv`） |
 | `v8_figures/` | 六张新图 `fig4`–`fig9`（PNG，英文标注，300 dpi） |
@@ -27,6 +27,8 @@
 - `experiment_results/experiments/scripts/figures_en.py` —— 同一份数据出英文标注版，写入 `figures_en/`
 
 两个评测脚本是新增文件，不改冻结代码：六臂与对照组都走现有 `SynthesisCandidate` / `ResponseCandidate` / `SpectralCalibration`；α = 0 臂用 `SpectralCalibration.fit(z, alpha=0)` 重建算子（冻结接口只暴露 `spectral=True/False`，没有 α 参数）。
+
+`run_v8_controls.py` 的聚类归一化按冻结顺序走：投影 → 行 L2 归一化 → 谱校准 → 行 L2 归一化，第二次归一化只在白化组执行，无校准组停在第一步之后；谱算子拟合在已完成行归一化的校准集上，与 `synthesis.py` 一致。
 
 ## 复现
 
