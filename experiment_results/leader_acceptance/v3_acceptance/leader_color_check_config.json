@@ -1,0 +1,37 @@
+{
+  "env": {
+    "python": "3.10.22",
+    "executable": "C:\\Users\\wxz\\anaconda3\\envs\\crl\\python.exe",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "1.26.4",
+    "torch": "2.14.1+cu126",
+    "torch_cuda_available": true,
+    "torch_num_threads": 24,
+    "scikit_learn": "1.5.2",
+    "scipy": "1.13.1",
+    "OMP_NUM_THREADS": "",
+    "MKL_NUM_THREADS": "",
+    "device": "cpu"
+  },
+  "argv": [
+    "--criteria",
+    "color",
+    "--methods",
+    "off",
+    "--tasks",
+    "cluster",
+    "fewshot",
+    "--num-seeds",
+    "20",
+    "--shots",
+    "1",
+    "5",
+    "10",
+    "--with-origin",
+    "--tag",
+    "leader_color_check",
+    "--out-dir",
+    "C:\\AI_Projects\\SBO-CRL_review"
+  ],
+  "elapsed_s": 12.48
+}
