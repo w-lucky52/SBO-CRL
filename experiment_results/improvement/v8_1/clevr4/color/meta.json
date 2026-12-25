@@ -1,0 +1,242 @@
+{
+  "protocol": "v8.1-fullpool",
+  "dataset": "clevr4",
+  "criterion": "color",
+  "suite": "all",
+  "cache_hashes": {
+    "color_image_embedding.npy": "e971b186bce3a148d7ca0fa27d4c4b558c48f410545ecedb7bdcca5edb41bcec",
+    "color_common_texts.npy": "0fa082ae516e57a797f1215d987a9317c10fcd81c2e1539148ad623189c7fd05",
+    "color_labels.txt": "9bce20d9114de77f6bdad959921bb08d175629aef7119fa9c7d747559e9a9e19"
+  },
+  "source_hashes": {
+    "tools/run_v81_protocol.py": "928db38b4d6cb36a5b0ebdf4b6285c97d1e727cee74863fa7828629f06c4d848",
+    "tools/run_selection_eval.py": "295f1adf19b1d6926ae8d5a45fdfc4df2b98668ada8ddbaf5bfe3cf0f3c47211",
+    "tools/run_v8_controls.py": "7a25caa407c947ec0650d7447dae78b75f36dfa918245f02ce90a7991fca8b23",
+    "response_selection/synthesis.py": "f95b17ed0b7bb99da2ff2a2689f3d7b636a20acb21bdb8cef3c40d16cb6039a8",
+    "response_selection/candidate.py": "b5c26b4d6052cac8eb912198615b848c10f89987516df6b35079bf23eb80ef42",
+    "response_selection/spectral.py": "a6aa8c741eda1ceaa04915402e03704adb7d58b2f37a903c8e39794830f6b22c"
+  },
+  "frozen_base": "v8.0.0 (730d404889e43774eeecd2a11b9e4d7dae9ba214)",
+  "n_samples": 10531,
+  "feature_dtype": "float16",
+  "text_dtype": "float16",
+  "n_clusters": 10,
+  "labels": {
+    "n_classes": 10,
+    "original_classes": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+    ],
+    "mapping": {
+      "0.0": 0,
+      "1.0": 1,
+      "2.0": 2,
+      "3.0": 3,
+      "4.0": 4,
+      "5.0": 5,
+      "6.0": 6,
+      "7.0": 7,
+      "8.0": 8,
+      "9.0": 9
+    },
+    "inverse": {
+      "0": 0.0,
+      "1": 1.0,
+      "2": 2.0,
+      "3": 3.0,
+      "4": 4.0,
+      "5": 5.0,
+      "6": 6.0,
+      "7": 7.0,
+      "8": 8.0,
+      "9": 9.0
+    },
+    "was_contiguous": true,
+    "original_min": 0.0,
+    "original_max": 9.0
+  },
+  "n_init": "auto",
+  "eval_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "shots": [
+    1,
+    5,
+    10
+  ],
+  "selection_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "arms": [
+    [
+      "clip",
+      -1
+    ],
+    [
+      "crl",
+      -1
+    ],
+    [
+      "sbo_crl",
+      -1
+    ],
+    [
+      "matched_full",
+      -1
+    ],
+    [
+      "matched_center",
+      -1
+    ],
+    [
+      "matched_white",
+      -1
+    ],
+    [
+      "synth_none",
+      -1
+    ],
+    [
+      "synth_center",
+      -1
+    ],
+    [
+      "pca",
+      -1
+    ],
+    [
+      "random_text_none",
+      0
+    ],
+    [
+      "random_text_none",
+      1
+    ],
+    [
+      "random_text_none",
+      2
+    ],
+    [
+      "random_text_none",
+      3
+    ],
+    [
+      "random_text_none",
+      4
+    ],
+    [
+      "random_text_white",
+      0
+    ],
+    [
+      "random_text_white",
+      1
+    ],
+    [
+      "random_text_white",
+      2
+    ],
+    [
+      "random_text_white",
+      3
+    ],
+    [
+      "random_text_white",
+      4
+    ],
+    [
+      "random_orth_none",
+      0
+    ],
+    [
+      "random_orth_none",
+      1
+    ],
+    [
+      "random_orth_none",
+      2
+    ],
+    [
+      "random_orth_none",
+      3
+    ],
+    [
+      "random_orth_none",
+      4
+    ],
+    [
+      "random_orth_white",
+      0
+    ],
+    [
+      "random_orth_white",
+      1
+    ],
+    [
+      "random_orth_white",
+      2
+    ],
+    [
+      "random_orth_white",
+      3
+    ],
+    [
+      "random_orth_white",
+      4
+    ]
+  ],
+  "modes": [
+    "fullpool",
+    "transductive",
+    "inductive"
+  ],
+  "threshold": 0.97,
+  "alpha": 0.25,
+  "ridge_ratio": 0.1,
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "numpy": "1.26.4",
+  "sklearn": "1.5.2",
+  "torch": "2.14.1+cu126",
+  "scipy": "1.13.1",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "metrics_scale": "0-100",
+  "max_iter": 1000,
+  "threads": 1,
+  "complete": true,
+  "n_rows": 4060,
+  "expected_rows": 4060,
+  "status_counts": {
+    "ok": 4060
+  }
+}
