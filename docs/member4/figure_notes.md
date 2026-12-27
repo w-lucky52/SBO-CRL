@@ -10,9 +10,9 @@
 
 **Figure 2.** Few-shot accuracy against the number of training samples per class (1/5/10, log scale). Solid lines: transductive (full-pool unlabeled adaptation); dashed: inductive (training-set-only fitting). CLIP is identical in both modes and drawn once. Panels average the four CLEVR4 and two Cards criteria with equal weight; error bars are ±1 sample SD of the per-seed dataset means (from `tables/t10_dataset_summary.csv`), matching the plotted points. The two CRL curves nearly coincide; the only difference is the global scalar mean used for few-shot (full pool versus training set).
 
-**图 3（fig3_v81_ablation.png）**：相对同宽度、无校准基线（matched_full）的消融增量。每个点为该数据集各条件增量的平均值，细竖线为条件间的分布范围而非置信区间；上图为聚类 NMI，下图为传导式少样本 ACC。合成臂的 k 与完整 SBO-CRL 相同。条件级数值见 `tables/t06_ablation_increment.csv`。
+**图 3（fig3_v81_ablation.png）**：相对完整维度、无谱校准的匹配基线（matched_full）的消融增量。每个点为该数据集各条件增量的平均值，细竖线为条件间的分布范围而非置信区间；上图为聚类 NMI，下图为传导式少样本 ACC。合成臂的 k 与完整 SBO-CRL 相同。条件级数值见 `tables/t06_ablation_increment.csv`。
 
-**Figure 3.** Ablation increments over the same-width, uncalibrated baseline (matched_full). Dots are dataset means across criteria; thin vertical bars show the spread over criteria, not confidence intervals. Top: clustering NMI; bottom: transductive few-shot ACC. Synthesis arms use the same k as the full SBO-CRL. Per-criterion values are in `tables/t06_ablation_increment.csv`.
+**Figure 3.** Ablation increments over the full-width, uncalibrated matched baseline (matched_full). Dots are dataset means across criteria; thin vertical bars show the spread over criteria, not confidence intervals. Top: clustering NMI; bottom: transductive few-shot ACC. Synthesis arms use the same k as the full SBO-CRL. Per-criterion values are in `tables/t06_ablation_increment.csv`.
 
 **图 4（fig4_v81_controls.png）**：同维度随机对照。柱高为 SBO-CRL 减去对照的聚类 NMI 差值（百分点），5 个选择种子先在每个评测种子内平均，再对 20 个评测种子取均值。PCA 对照使用与合成相同的 rank。纹理（texture）上随机文本基 + 白化高于本方法，属负结果，正文已披露。
 

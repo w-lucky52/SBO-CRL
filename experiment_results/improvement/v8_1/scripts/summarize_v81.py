@@ -72,7 +72,7 @@ meta = {}
 quality = []
 for c in CRIT:
     ds = DATASET[c]
-    d = ROOT / ds / c
+    d = ROOT / ds.lower() / c
     m = json.loads((d / "meta.json").read_text(encoding="utf-8"))
     meta[c] = m
     rs = rows(d / "runs.csv")
@@ -220,7 +220,7 @@ for c in CRIT:
                        "/".join(sorted(dims))])
 write("t05_ablation.csv",
       ["dataset", "criterion", "arm", "cluster_nmi", "cluster_sd", "n_cluster",
-       "mode", "fewshot_mean", "fewshot_sd", "n_fewshot", "k"], t5)
+       "mode", "fewshot_mean", "fewshot_sd", "n_fewshot", "k_cluster"], t5)
 
 # ------------------------------------------ t05b ablation increments vs matched_full
 t5b = []
