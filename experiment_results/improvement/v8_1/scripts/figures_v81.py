@@ -66,9 +66,10 @@ def fig1():
 
 # ---------------------------------------------------------------- fig 2
 def fig2():
-    recs = rows("t02_main_fewshot.csv")
-    val = {(r["criterion"], r["method"], r["mode"], int(r["shots"])): (f(r["acc_mean"]), f(r["acc_sd"]))
-           for r in recs}
+    # Dataset-level means and SDs of the per-seed dataset averages (t10).
+    recs = rows("t10_dataset_summary.csv")
+    val = {(r["dataset"], r["method"], r["mode"], int(r["shots"])): (f(r["mean"]), f(r["sd"]))
+           for r in recs if r["task"] == "fewshot"}
     styles = [("clip", "transductive", "CLIP", "#9aa7b4", "o", "-"),
               ("crl", "transductive", "CRL, full-pool adapt.", "#6d8f6d", "s", "-"),
               ("crl", "inductive", "CRL, train-only adapt.", "#6d8f6d", "s", "--"),
@@ -76,15 +77,10 @@ def fig2():
               ("sbo_crl", "inductive", "SBO-CRL, train-only", "#2f6f9f", "D", "--")]
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.4), sharey=True)
     for ax, ds in zip(axes, ("CLEVR4", "Cards")):
-        crits = [c for c in CRIT if DATASET[c] == ds]
         for meth, mode, lab, col, mk, ls in styles:
-            xs, ys, es = [], [], []
-            for sh in (1, 5, 10):
-                vals = [val[(c, meth, mode, sh)][0] for c in crits]
-                sds = [val[(c, meth, mode, sh)][1] for c in crits]
-                xs.append(sh)
-                ys.append(np.mean(vals))
-                es.append(np.sqrt(np.mean(np.square(sds))))
+            xs = [1, 5, 10]
+            ys = [val[(ds, meth, mode, sh)][0] for sh in xs]
+            es = [val[(ds, meth, mode, sh)][1] for sh in xs]
             ax.errorbar(xs, ys, yerr=es, marker=mk, ls=ls, color=col, label=lab,
                         capsize=2.5, lw=1.2, ms=4)
         ax.set_xscale("log")

@@ -54,4 +54,6 @@ color 约 2 分钟、shape 约 4 分钟、texture 约 2 分钟、count 约 2.5 �
 
 ## 已知异常
 
-Cards number 的少样本记录中 26 条 `lbfgs failed to converge`（random_text_none 22、synth_none 2、synth_center 2），集中在 1-shot，已按原样保留并在报告中披露（见 `summary/t09_quality.csv`）。
+Cards number 的少样本记录中 26 条 `lbfgs failed to converge`（random_text_none 22、synth_none 2、synth_center 2），全部为 1-shot，已按原样保留并在报告中披露（见 `summary/t09_quality.csv`）。
+
+绘图口径：fig2 的点与误差棒都取自 `summary/t10_dataset_summary.csv`，即先按种子对条件取平均、再对 20 个种子算均值与样本标准差。
