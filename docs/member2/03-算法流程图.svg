@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" font-family="'Microsoft YaHei', 'PingFang SC', 'SimHei', sans-serif">
+  <title>CRL 算法流程图</title>
+  <desc>Conditional Representation Learning: criterion to textual basis, representation transformation, and downstream tasks.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#546E7A"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="820" fill="#FFFFFF"/>
+
+  <text x="40" y="48" font-size="26" font-weight="bold" fill="#1A237E">CRL 算法流程图</text>
+  <text x="40" y="78" font-size="14" fill="#546E7A">Conditional Representation Learning：准则 → 文本基 → 条件表征 → 下游任务</text>
+
+  <!-- Step 1-2: text basis construction -->
+  <rect x="40" y="110" width="190" height="90" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="60" y="145" font-size="17" font-weight="bold" fill="#1B5E20">用户指定准则 C</text>
+  <text x="60" y="169" font-size="13" fill="#2E7D32">（如 color / shape /</text>
+  <text x="60" y="189" font-size="13" fill="#2E7D32">texture / count）</text>
+
+  <rect x="270" y="110" width="170" height="90" rx="12" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="292" y="148" font-size="18" font-weight="bold" fill="#4A148C">LLM</text>
+  <text x="292" y="171" font-size="13" fill="#6A1B9A">prompt P1</text>
+  <text x="292" y="191" font-size="13" fill="#6A1B9A">生成描述词</text>
+
+  <rect x="480" y="110" width="220" height="90" rx="12" fill="#FFFDE7" stroke="#F9A825" stroke-width="1.5"/>
+  <text x="500" y="145" font-size="17" font-weight="bold" fill="#F57F17">描述文本 W</text>
+  <text x="500" y="169" font-size="13" fill="#8D6E63">{red, green, blue, …}</text>
+  <text x="500" y="189" font-size="13" fill="#8D6E63">共 n 条描述性文本</text>
+
+  <rect x="740" y="110" width="180" height="90" rx="12" fill="#E0F2F1" stroke="#00695C" stroke-width="1.5"/>
+  <text x="758" y="147" font-size="15" font-weight="bold" fill="#004D40">VLM 文本编码器</text>
+  <text x="758" y="171" font-size="13" fill="#00695C">prompt P2</text>
+  <text x="758" y="191" font-size="12" fill="#00695C">逐条编码 + 归一化</text>
+
+  <rect x="960" y="110" width="280" height="90" rx="12" fill="#B2DFDB" stroke="#00695C" stroke-width="1.5"/>
+  <text x="980" y="145" font-size="16" font-weight="bold" fill="#004D40">文本基 T（n × d）</text>
+  <text x="980" y="169" font-size="12.5" fill="#004D40">每行 = 一个描述词的向量</text>
+  <text x="980" y="189" font-size="12.5" fill="#004D40">n 个方向张成准则特征空间</text>
+
+  <!-- Step 3: image encoding -->
+  <rect x="40" y="280" width="190" height="90" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="60" y="316" font-size="17" font-weight="bold" fill="#1B5E20">图像 X</text>
+  <text x="60" y="341" font-size="13" fill="#2E7D32">（N 张待处理图片）</text>
+
+  <rect x="270" y="280" width="170" height="90" rx="12" fill="#E0F2F1" stroke="#00695C" stroke-width="1.5"/>
+  <text x="286" y="317" font-size="15" font-weight="bold" fill="#004D40">VLM 图像编码器</text>
+  <text x="300" y="341" font-size="13" fill="#00695C">CLIP ViT-B/32</text>
+
+  <rect x="480" y="280" width="220" height="90" rx="12" fill="#B2DFDB" stroke="#00695C" stroke-width="1.5"/>
+  <text x="500" y="315" font-size="15" font-weight="bold" fill="#004D40">图像表征 I（N × d）</text>
+  <text x="500" y="341" font-size="13" fill="#004D40">逐行 L2 归一化</text>
+
+  <!-- Step 4: transformation -->
+  <rect x="740" y="270" width="500" height="130" rx="14" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+  <text x="762" y="305" font-size="18" font-weight="bold" fill="#BF360C">条件表征 R = I · T⊤（N × n）</text>
+  <text x="762" y="335" font-size="14" fill="#E65100">R[i, j] = I[i] · T[j]</text>
+  <text x="762" y="357" font-size="13" fill="#E65100">= 图像 i 与第 j 个描述词的余弦相似度</text>
+  <text x="762" y="379" font-size="12" fill="#6D4C41">（下游预处理不同：聚类 R 逐行 L2；少样本减全局均值/除每行标准差）</text>
+
+  <!-- arrows: top row -->
+  <line x1="230" y1="155" x2="262" y2="155" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="235" y="143" font-size="14" font-weight="bold" fill="#B71C1C">①</text>
+
+  <line x1="440" y1="155" x2="472" y2="155" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <line x1="700" y1="155" x2="732" y2="155" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="705" y="143" font-size="14" font-weight="bold" fill="#B71C1C">②</text>
+
+  <line x1="920" y1="155" x2="952" y2="155" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- arrows: bottom row -->
+  <line x1="230" y1="325" x2="262" y2="325" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="235" y="313" font-size="14" font-weight="bold" fill="#B71C1C">③</text>
+
+  <line x1="440" y1="325" x2="472" y2="325" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- image representation into fusion -->
+  <line x1="700" y1="325" x2="732" y2="325" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- text basis into fusion -->
+  <line x1="1100" y1="200" x2="1100" y2="262" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1112" y="235" font-size="14" font-weight="bold" fill="#B71C1C">④</text>
+
+  <!-- fusion to tasks -->
+  <line x1="990" y1="400" x2="990" y2="455" stroke="#546E7A" stroke-width="1.8"/>
+  <line x1="165" y1="455" x2="1045" y2="455" stroke="#546E7A" stroke-width="1.8"/>
+  <line x1="165" y1="455" x2="165" y2="482" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="455" y1="455" x2="455" y2="482" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="745" y1="455" x2="745" y2="482" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="1035" y1="455" x2="1035" y2="482" stroke="#546E7A" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- downstream tasks -->
+  <rect x="40" y="490" width="250" height="95" rx="12" fill="#ECEFF1" stroke="#37474F" stroke-width="1.5"/>
+  <text x="110" y="525" font-size="16" font-weight="bold" fill="#263238">少样本分类</text>
+  <text x="62" y="552" font-size="12.5" fill="#455A64">R 减全局均值、除每行标准差</text>
+  <text x="62" y="572" font-size="12.5" fill="#455A64">→ 逻辑回归</text>
+
+  <rect x="330" y="490" width="250" height="95" rx="12" fill="#ECEFF1" stroke="#37474F" stroke-width="1.5"/>
+  <text x="432" y="525" font-size="16" font-weight="bold" fill="#263238">聚类</text>
+  <text x="350" y="552" font-size="12.5" fill="#455A64">R 逐行 L2 → k-means（NMI/ACC/ARI）</text>
+
+  <rect x="620" y="490" width="250" height="95" rx="12" fill="#ECEFF1" stroke="#37474F" stroke-width="1.5"/>
+  <text x="684" y="525" font-size="16" font-weight="bold" fill="#263238">条件相似度检索</text>
+  <text x="640" y="552" font-size="12.5" fill="#455A64">GeneCIS（Focus / Change）</text>
+
+  <rect x="910" y="490" width="250" height="95" rx="12" fill="#ECEFF1" stroke="#37474F" stroke-width="1.5"/>
+  <text x="986" y="525" font-size="16" font-weight="bold" fill="#263238">服装检索</text>
+  <text x="950" y="552" font-size="12.5" fill="#455A64">DeepFashion（MAP）</text>
+
+  <!-- notes -->
+  <rect x="40" y="620" width="1120" height="100" rx="10" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="1"/>
+  <text x="58" y="648" font-size="13.5" fill="#37474F">关键点：图像表征 I 与准则无关，只需计算一次；切换准则时重新查询 LLM 并编码文本基 T，再做一次矩阵乘法。</text>
+  <text x="58" y="674" font-size="13.5" fill="#37474F">计算量：编码 N 张图像、编码 n 条文本；融合 O(N·n·d)；条件表征构造阶段无需额外训练和目标标签，下游可微调。</text>
+  <text x="58" y="700" font-size="13.5" fill="#37474F">① LLM 生成描述词　② 文本基编码　③ 图像编码　④ 语义方向映射 R = I · T⊤</text>
+
+  <!-- legend -->
+  <rect x="40" y="750" width="20" height="20" rx="4" fill="#E8F5E9" stroke="#2E7D32"/>
+  <text x="68" y="765" font-size="13" fill="#455A64">输入</text>
+  <rect x="140" y="750" width="20" height="20" rx="4" fill="#F3E5F5" stroke="#6A1B9A"/>
+  <text x="168" y="765" font-size="13" fill="#455A64">大语言模型</text>
+  <rect x="280" y="750" width="20" height="20" rx="4" fill="#E0F2F1" stroke="#00695C"/>
+  <text x="308" y="765" font-size="13" fill="#455A64">视觉-语言模型</text>
+  <rect x="430" y="750" width="20" height="20" rx="4" fill="#FFF3E0" stroke="#E65100"/>
+  <text x="458" y="765" font-size="13" fill="#455A64">条件变换</text>
+  <rect x="560" y="750" width="20" height="20" rx="4" fill="#ECEFF1" stroke="#37474F"/>
+  <text x="588" y="765" font-size="13" fill="#455A64">下游任务</text>
+
+  <text x="1180" y="765" font-size="12" fill="#90A4AE" text-anchor="end">来源：Liu et al., NeurIPS 2025 (arXiv:2510.04564)</text>
+</svg>

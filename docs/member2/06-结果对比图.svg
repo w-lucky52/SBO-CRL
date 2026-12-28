@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="810" viewBox="0 0 1280 810" font-family="'Microsoft YaHei', 'PingFang SC', 'SimHei', sans-serif">
+  <title>CRL 与基线在四类定制任务上的对比</title>
+  <desc>Bar charts for few-shot classification, clustering, conditional similarity retrieval, and fashion retrieval.</desc>
+
+  <rect x="0" y="0" width="1280" height="810" fill="#FFFFFF"/>
+
+  <text x="40" y="42" font-size="24" font-weight="bold" fill="#1A237E">CRL 与各基线在四类定制任务上的对比</text>
+  <text x="40" y="68" font-size="13" fill="#546E7A">数据来源：原论文 Table 1–4（不是本组复现结果）。</text>
+
+  <!-- legend -->
+  <rect x="820" y="46" width="16" height="16" rx="3" fill="#90A4AE"/>
+  <text x="842" y="59" font-size="12.5" fill="#455A64">基线</text>
+  <rect x="910" y="46" width="16" height="16" rx="3" fill="#42A5F5"/>
+  <text x="932" y="59" font-size="12.5" fill="#455A64">CRL（冻结骨干）</text>
+  <rect x="1070" y="46" width="16" height="16" rx="3" fill="#EF6C00"/>
+  <text x="1092" y="59" font-size="12.5" fill="#455A64">CRL（微调骨干）</text>
+
+  <!-- ================= Panel A: few-shot ================= -->
+  <text x="90" y="114" font-size="14" font-weight="bold" fill="#263238">① 少样本分类：Clevr4 平均 ACC（不含 Count）</text>
+
+  <line x1="90" y1="167" x2="600" y2="167" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="90" y1="221" x2="600" y2="221" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="90" y1="276" x2="600" y2="276" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="90" y1="330" x2="600" y2="330" stroke="#90A4AE" stroke-width="1.2"/>
+
+  <text x="82" y="334" font-size="11" fill="#78909C" text-anchor="end">0</text>
+  <text x="82" y="280" font-size="11" fill="#78909C" text-anchor="end">20</text>
+  <text x="82" y="225" font-size="11" fill="#78909C" text-anchor="end">40</text>
+  <text x="82" y="171" font-size="11" fill="#78909C" text-anchor="end">60</text>
+
+  <rect x="126" y="188.83" width="32" height="141.17" rx="2" fill="#90A4AE"/>
+  <rect x="162" y="153.68" width="32" height="176.32" rx="2" fill="#42A5F5"/>
+  <text x="142" y="184" font-size="9.5" fill="#37474F" text-anchor="middle">52.0</text>
+  <text x="178" y="149" font-size="9.5" fill="#37474F" text-anchor="middle">65.0</text>
+
+  <rect x="246" y="186.14" width="32" height="143.86" rx="2" fill="#90A4AE"/>
+  <rect x="282" y="146.08" width="32" height="183.92" rx="2" fill="#42A5F5"/>
+  <text x="262" y="181" font-size="9.5" fill="#37474F" text-anchor="middle">53.0</text>
+  <text x="298" y="141" font-size="9.5" fill="#37474F" text-anchor="middle">67.8</text>
+
+  <rect x="366" y="186.52" width="32" height="143.48" rx="2" fill="#90A4AE"/>
+  <rect x="402" y="150.56" width="32" height="179.44" rx="2" fill="#42A5F5"/>
+  <text x="382" y="182" font-size="9.5" fill="#37474F" text-anchor="middle">52.9</text>
+  <text x="418" y="146" font-size="9.5" fill="#37474F" text-anchor="middle">66.1</text>
+
+  <rect x="486" y="178.46" width="32" height="151.54" rx="2" fill="#90A4AE"/>
+  <rect x="522" y="147.06" width="32" height="182.94" rx="2" fill="#42A5F5"/>
+  <text x="502" y="174" font-size="9.5" fill="#37474F" text-anchor="middle">55.8</text>
+  <text x="538" y="142" font-size="9.5" fill="#37474F" text-anchor="middle">67.4</text>
+
+  <text x="160" y="350" font-size="11" fill="#455A64" text-anchor="middle">CLIP</text>
+  <text x="280" y="350" font-size="11" fill="#455A64" text-anchor="middle">ALIGN</text>
+  <text x="400" y="350" font-size="11" fill="#455A64" text-anchor="middle">MetaCLIP</text>
+  <text x="520" y="350" font-size="11" fill="#455A64" text-anchor="middle">BLIP-2</text>
+
+  <text x="58" y="235" font-size="11" fill="#546E7A" text-anchor="middle" transform="rotate(-90 58 235)">平均准确率 ACC (%)</text>
+
+  <!-- ================= Panel B: clustering ================= -->
+  <text x="710" y="114" font-size="14" font-weight="bold" fill="#263238">② 聚类：Clevr4 平均指标值（不含 Count）</text>
+
+  <line x1="710" y1="167" x2="1220" y2="167" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="710" y1="221" x2="1220" y2="221" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="710" y1="276" x2="1220" y2="276" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="710" y1="330" x2="1220" y2="330" stroke="#90A4AE" stroke-width="1.2"/>
+
+  <text x="702" y="334" font-size="11" fill="#78909C" text-anchor="end">0</text>
+  <text x="702" y="280" font-size="11" fill="#78909C" text-anchor="end">20</text>
+  <text x="702" y="225" font-size="11" fill="#78909C" text-anchor="end">40</text>
+  <text x="702" y="171" font-size="11" fill="#78909C" text-anchor="end">60</text>
+
+  <rect x="746" y="257.77" width="32" height="72.23" rx="2" fill="#90A4AE"/>
+  <rect x="782" y="168.53" width="32" height="161.47" rx="2" fill="#42A5F5"/>
+  <text x="762" y="253" font-size="9.5" fill="#37474F" text-anchor="middle">26.6</text>
+  <text x="798" y="164" font-size="9.5" fill="#37474F" text-anchor="middle">59.5</text>
+
+  <rect x="866" y="243.47" width="32" height="86.53" rx="2" fill="#90A4AE"/>
+  <rect x="902" y="166.55" width="32" height="163.45" rx="2" fill="#42A5F5"/>
+  <text x="882" y="239" font-size="9.5" fill="#37474F" text-anchor="middle">31.9</text>
+  <text x="918" y="162" font-size="9.5" fill="#37474F" text-anchor="middle">60.2</text>
+
+  <rect x="986" y="252.75" width="32" height="77.25" rx="2" fill="#90A4AE"/>
+  <rect x="1022" y="161.09" width="32" height="168.91" rx="2" fill="#42A5F5"/>
+  <text x="1002" y="248" font-size="9.5" fill="#37474F" text-anchor="middle">28.5</text>
+  <text x="1038" y="157" font-size="9.5" fill="#37474F" text-anchor="middle">62.2</text>
+
+  <rect x="1106" y="245.45" width="32" height="84.55" rx="2" fill="#90A4AE"/>
+  <rect x="1142" y="169.07" width="32" height="160.93" rx="2" fill="#42A5F5"/>
+  <text x="1122" y="241" font-size="9.5" fill="#37474F" text-anchor="middle">31.2</text>
+  <text x="1158" y="165" font-size="9.5" fill="#37474F" text-anchor="middle">59.3</text>
+
+  <text x="780" y="350" font-size="11" fill="#455A64" text-anchor="middle">CLIP</text>
+  <text x="900" y="350" font-size="11" fill="#455A64" text-anchor="middle">ALIGN</text>
+  <text x="1020" y="350" font-size="11" fill="#455A64" text-anchor="middle">MetaCLIP</text>
+  <text x="1140" y="350" font-size="11" fill="#455A64" text-anchor="middle">BLIP-2</text>
+
+  <text x="678" y="235" font-size="11" fill="#546E7A" text-anchor="middle" transform="rotate(-90 678 235)">平均指标值 (%)</text>
+
+  <!-- ================= Panel C: retrieval ================= -->
+  <text x="90" y="462" font-size="14" font-weight="bold" fill="#263238">③ 条件相似度检索：GeneCIS 平均召回率（%）</text>
+
+  <line x1="90" y1="537.5" x2="600" y2="537.5" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="90" y1="585" x2="600" y2="585" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="90" y1="632.5" x2="600" y2="632.5" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="90" y1="680" x2="600" y2="680" stroke="#90A4AE" stroke-width="1.2"/>
+
+  <text x="82" y="684" font-size="11" fill="#78909C" text-anchor="end">0</text>
+  <text x="82" y="636.5" font-size="11" fill="#78909C" text-anchor="end">10</text>
+  <text x="82" y="589" font-size="11" fill="#78909C" text-anchor="end">20</text>
+  <text x="82" y="541.5" font-size="11" fill="#78909C" text-anchor="end">30</text>
+
+  <rect x="124" y="599.25" width="52" height="80.75" rx="2" fill="#B0BEC5"/>
+  <text x="150" y="595" font-size="10" fill="#37474F" text-anchor="middle">17.0</text>
+
+  <rect x="224" y="585.48" width="52" height="94.53" rx="2" fill="#90A4AE"/>
+  <text x="250" y="581" font-size="10" fill="#37474F" text-anchor="middle">19.9</text>
+
+  <rect x="324" y="552.7" width="52" height="127.3" rx="2" fill="#42A5F5"/>
+  <text x="350" y="548" font-size="10" fill="#37474F" text-anchor="middle">26.8</text>
+
+  <rect x="424" y="542.73" width="52" height="137.27" rx="2" fill="#78909C"/>
+  <text x="450" y="538" font-size="10" fill="#37474F" text-anchor="middle">28.9</text>
+
+  <rect x="524" y="525.15" width="52" height="154.85" rx="2" fill="#EF6C00"/>
+  <text x="550" y="521" font-size="10" fill="#37474F" text-anchor="middle">32.6</text>
+
+  <text x="150" y="698" font-size="10" fill="#455A64" text-anchor="middle">CLIP</text>
+  <text x="150" y="712" font-size="10" fill="#455A64" text-anchor="middle">image</text>
+  <text x="250" y="698" font-size="10" fill="#455A64" text-anchor="middle">CLIP</text>
+  <text x="250" y="712" font-size="10" fill="#455A64" text-anchor="middle">image+text</text>
+  <text x="350" y="698" font-size="10" fill="#455A64" text-anchor="middle">CRL</text>
+  <text x="450" y="698" font-size="10" fill="#455A64" text-anchor="middle">Combiner*</text>
+  <text x="550" y="698" font-size="10" fill="#455A64" text-anchor="middle">CRL*</text>
+
+  <text x="90" y="726" font-size="10" fill="#78909C">* Combiner 为使用 CC3M 微调 CLIP 的基线；CRL* 表示在该权重上继续使用 CRL。</text>
+
+  <text x="58" y="585" font-size="11" fill="#546E7A" text-anchor="middle" transform="rotate(-90 58 585)">平均召回率 R@K (%)</text>
+
+  <!-- ================= Panel D: fashion ================= -->
+  <text x="710" y="462" font-size="14" font-weight="bold" fill="#263238">④ 服装检索：DeepFashion 平均 MAP（%）</text>
+
+  <line x1="710" y1="490" x2="1230" y2="490" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="710" y1="537.5" x2="1230" y2="537.5" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="710" y1="585" x2="1230" y2="585" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="710" y1="632.5" x2="1230" y2="632.5" stroke="#ECEFF1" stroke-width="1"/>
+  <line x1="710" y1="680" x2="1230" y2="680" stroke="#90A4AE" stroke-width="1.2"/>
+
+  <text x="702" y="684" font-size="11" fill="#78909C" text-anchor="end">0</text>
+  <text x="702" y="636.5" font-size="11" fill="#78909C" text-anchor="end">3</text>
+  <text x="702" y="589" font-size="11" fill="#78909C" text-anchor="end">6</text>
+  <text x="702" y="541.5" font-size="11" fill="#78909C" text-anchor="end">9</text>
+  <text x="702" y="494" font-size="11" fill="#78909C" text-anchor="end">12</text>
+
+  <rect x="738" y="583.73" width="44" height="96.27" rx="2" fill="#90A4AE"/>
+  <text x="760" y="579" font-size="9.5" fill="#37474F" text-anchor="middle">6.1</text>
+
+  <rect x="806" y="553.17" width="44" height="126.83" rx="2" fill="#90A4AE"/>
+  <text x="828" y="549" font-size="9.5" fill="#37474F" text-anchor="middle">8.0</text>
+
+  <rect x="874" y="541.62" width="44" height="138.38" rx="2" fill="#90A4AE"/>
+  <text x="896" y="537" font-size="9.5" fill="#37474F" text-anchor="middle">8.7</text>
+
+  <rect x="942" y="527.37" width="44" height="152.63" rx="2" fill="#90A4AE"/>
+  <text x="964" y="523" font-size="9.5" fill="#37474F" text-anchor="middle">9.6</text>
+
+  <rect x="1010" y="518.18" width="44" height="161.82" rx="2" fill="#90A4AE"/>
+  <text x="1032" y="514" font-size="9.5" fill="#37474F" text-anchor="middle">10.2</text>
+
+  <rect x="1078" y="554.44" width="44" height="125.56" rx="2" fill="#64B5F6"/>
+  <text x="1100" y="550" font-size="9.5" fill="#37474F" text-anchor="middle">7.9</text>
+
+  <rect x="1146" y="500.61" width="44" height="179.39" rx="2" fill="#EF6C00"/>
+  <text x="1168" y="496" font-size="9.5" fill="#37474F" text-anchor="middle">11.3</text>
+
+  <text x="760" y="700" font-size="9.5" fill="#455A64" text-anchor="middle">CLIP</text>
+  <text x="828" y="700" font-size="9.5" fill="#455A64" text-anchor="middle">CSN</text>
+  <text x="896" y="700" font-size="9.5" fill="#455A64" text-anchor="middle">ASEN</text>
+  <text x="964" y="700" font-size="9.5" fill="#455A64" text-anchor="middle">ASEN++</text>
+  <text x="1032" y="700" font-size="9.5" fill="#455A64" text-anchor="middle">RPF</text>
+  <text x="1100" y="700" font-size="9.5" fill="#455A64" text-anchor="middle">CRL†</text>
+  <text x="1168" y="700" font-size="9.5" fill="#455A64" text-anchor="middle">CRL</text>
+
+  <text x="678" y="585" font-size="11" fill="#546E7A" text-anchor="middle" transform="rotate(-90 678 585)">MAP (%)</text>
+
+  <!-- notes -->
+  <text x="40" y="750" font-size="11" fill="#78909C">注：少样本/聚类的 Clevr4-10k 均值只含 Texture、Shape、Color 三个准则，不含 Count；Count 属于 Clevr4-10k，在原论文 Table 1 中单列。</text>
+  <text x="40" y="770" font-size="11" fill="#78909C">聚类均值为 3 个准则 × NMI/ACC/ARI 共 9 项指标的平均。少样本：冻结特征上训练有监督逻辑回归；检索：CRL* 使用 Combiner 权重。</text>
+  <text x="40" y="790" font-size="11" fill="#78909C">服装：CRL† 使用冻结特征，CRL 在 R 后接两层 MLP 并与骨干联合微调。冻结骨干并不等于所有下游任务均无需训练。</text>
+</svg>
