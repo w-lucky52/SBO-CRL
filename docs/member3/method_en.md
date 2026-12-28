@@ -70,7 +70,7 @@ V8.1 retains the algorithm above, the residual-energy threshold of 0.97, the par
 
 ![Frozen V8.0 algorithm workflow](figures/fig1_workflow.png)
 
-**Caption:** Workflow comparison between original CRL and frozen SBO-CRL. Unlabeled fitting responses determine the mean anchor and adaptive rank, compact bases and task-specific spectral operators; inference directly projects into the reduced space, normalizes and applies the spectral transform, followed by row L2 for clustering. V8.1 defines the fitting pool through the evaluation protocol. This is an algorithm diagram.
+**Caption:** Original CRL and frozen SBO-CRL workflows. SBO-CRL constructs a fixed mean anchor from the number M of text vectors and uses unlabeled fitting responses to determine the residual directions and adaptive rank. It then synthesizes a compact text basis and fits task-specific spectral operators. Inference applies direct low-dimensional projection, normalization and spectral calibration, followed by row-wise L2 normalization for clustering. The V8.1 protocol defines the fitting pool.
 
 For clustering, all methods are evaluated on the complete dataset. CLIP uses the original image features; CRL computes full-width conditional responses and applies row-wise L2 normalization; SBO-CRL and fitted controls estimate their bases, normalization statistics and spectral operators from the full unlabeled feature pool. K-means uses the known number of classes, random seeds 0–19, and `n_init='auto'`. We report NMI, ARI, FM and clustering accuracy. Labels are used only to determine the number of clusters and calculate evaluation metrics, not as input to representation fitting.
 
