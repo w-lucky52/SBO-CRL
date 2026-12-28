@@ -1,4 +1,46 @@
-# CRL 官方算法复现说明
+# SBO-CRL V8.1 复现指南
+
+## 选择复现范围
+
+| 目标 | 入口 | 核验对象 |
+|---|---|---|
+| 从逐种子记录生成表图 | [正式结果目录](../experiment_results/improvement/v8_1/README.md) | 10 张表、5 张图，无需特征缓存 |
+| 独立复跑三种主方法 | [统一评测入口](../research/V8_1_PROTOCOL.md) 的 `--suite main` | 六条件合计 2,520 条记录 |
+| 重跑含消融和随机对照的全套实验 | 同一入口的 `--suite all` | 六条件合计 24,360 条记录，已含主方法 |
+| 核查原始 CLIP 和 CRL 基线 | 本页后半部分的历史脚本与日志 | [本地基线汇总](../experiment_results/baseline/baseline_summary.csv) |
+
+V8.1 复用 V8.0 冻结算法。聚类使用完整样本池，少样本每类取 1、5 或 10 个训练样本，其余全部测试。传导式允许使用全池无标签特征，归纳式只在当前训练集上拟合跨样本统计量。两种模式共用抽样索引，分别报告。官方实现的对应设置见[协议核查](member2/09-原论文实验协议核查-V8.1.md)。原作者逐样本索引未提供。
+
+## 从缓存运行 V8.1
+
+从包含 V8.1 入口的仓库根目录开始，使用 Windows Anaconda Prompt。已有 crl 环境可直接激活。新环境先安装 Python 3.10 和兼容的 PyTorch，详见下方环境记录。测试与绘图需要额外依赖。`requirements-baseline.txt` 是历史基线的部分依赖清单，不能单独还原完整环境。
+
+```cmd
+conda activate crl
+git rev-parse HEAD
+python -m pip install numpy==1.26.4 scipy==1.13.1 scikit-learn==1.5.2 threadpoolctl pytest pytest-subtests matplotlib
+python -m pip check
+python -c "import sys,torch,numpy,scipy,sklearn; print(sys.version,torch.__version__,numpy.__version__,scipy.__version__,sklearn.__version__)"
+cd "Clustering & Few-shot"
+python -m pytest tests -q
+```
+
+正式评测与独立复现分别使用 Python 3.10.11、3.10.22。两者均记录 PyTorch 2.14.1+cu126、NumPy 1.26.4、SciPy 1.13.1 和 scikit-learn 1.5.2。特征提取使用 GPU，缓存评测在 CPU 上运行。详见[实验环境与复现过程](member1/README.md)。
+
+在 `data/clevr4/` 下准备 color、shape、texture、count，在 `data/cards/` 下准备 number、suits。每个条件需同一次提取的 `<criterion>_image_embedding.npy`、`<criterion>_common_texts.npy`、`<criterion>_labels.txt`。图像特征与标签行序必须一致。可以在当前模块目录运行以下命令比对正式记录中的 18 个摘要。
+
+```cmd
+python -c "from pathlib import Path; import json; from response_selection import cache_hashes; root=Path('../experiment_results/improvement/v8_1'); keys=[(d,c) for d,cs in [('clevr4','color shape texture count'),('cards','number suits')] for c in cs.split()]; bad=[(d,c) for d,c in keys if cache_hashes(Path('data')/d,c)!=json.loads((root/d/c/'meta.json').read_text(encoding='utf-8-sig'))['cache_hashes']]; print('Mismatches:',bad); raise SystemExit(bool(bad))"
+```
+
+预期为 `Mismatches: []`。若摘要不同，先核查样本顺序、标签换行及编码环境。新提取的缓存应单独记录来源和摘要。文本基由本组依据官方描述词列表和提示模板，通过 `text_embedding.py` 与 CLIP 文本编码器生成。原始描述词生成阶段的 LLM 参数无法完整追溯。
+
+接下来按[评测协议第 3 节](../research/V8_1_PROTOCOL.md)运行。使用已有缓存无需再次提取特征。缺少缓存时，可按下方历史指南生成，确认输出目录不会覆盖已有缓存。历史基线与 V8.1 同协议主对照分别归档，论文中的改进量以 V8.1 同模式配对差值为准。
+
+---
+
+# 原始 CRL 基线复现档案
+
 
 ## 1. 项目信息与复现范围
 
@@ -6,7 +48,7 @@
 - 官方仓库：https://github.com/XLearning-SCU/2025-NeurIPS-CRL
 - 小组仓库：https://github.com/w-lucky52/SBO-CRL
 - 复现分支：`baseline`
-- 已完成：Clevr4-10k 四个条件（color、shape、texture、count）下 CLIP 与 CLIP+CRL 的聚类和 1/5/10-shot 分类实验、Cards。
+- 已完成：Clevr4-10k 四个条件（color、shape、texture、count）下 CLIP 与 CLIP+CRL 的聚类和 1/5/10-shot 分类实验，以及 Cards 的 Number 与 Suits 两个条件。
 - 暂未复现：其他视觉语言模型及图像检索实验。
 
 ## 2. 已验证的本地实验环境
@@ -29,12 +71,12 @@
 
 ## 3. 环境安装
 
-以下命令适用于 Windows Anaconda Prompt。组员需具备 Git 和 Conda，并具有小组仓库的访问权限。
+以下命令仅用于另建历史基线副本。已在 V8.1 工作区的读者请跳过克隆和检出步骤。
 
 ```cmd
 git clone https://github.com/w-lucky52/SBO-CRL.git
 cd SBO-CRL
-git switch baseline
+git checkout --detach 98253d2
 conda create -n crl python=3.10 -y
 conda activate crl
 ```
@@ -140,7 +182,7 @@ findstr /C:"Origin Accuracy:" /C:"Sim Accuracy:" *fewshot*_baseline.log
 
 ## 6. 官方源码兼容性修复
 
-原始 `linear_probe.py` 中有一个未定义且未使用的函数导入，本分支仅注释该语句：
+原始 `linear_probe.py` 中有一个未定义且未使用的函数导入，基线复现时注释了该语句：
 
 ```python
 # from sim_embedding import replace_with_iterative_removal
@@ -163,7 +205,7 @@ findstr /C:"Origin Accuracy:" /C:"Sim Accuracy:" *fewshot*_baseline.log
 | Count | CLIP | 512 | 9.42 | 18.90 | 5.68 | 17.50 | 23.43 | 25.45 |
 | Count | CLIP+CRL | 60 | 25.75 | 26.42 | 12.66 | 23.38 | 29.58 | 32.42 |
 
-正式日志归档于 `experiment_results/baseline/clustering/` 和 `experiment_results/baseline/fewshot/`，结果汇总文件为 `experiment_results/baseline/baseline_summary.csv`（需确认已创建）。
+正式日志归档于 `experiment_results/baseline/clustering/` 和 `experiment_results/baseline/fewshot/`，结果汇总文件为 `experiment_results/baseline/baseline_summary.csv`。
 
 ## 8. 缓存特征与组内协作
 
@@ -171,7 +213,7 @@ findstr /C:"Origin Accuracy:" /C:"Sim Accuracy:" *fewshot*_baseline.log
 
 取得缓存后可以跳过图像和文本特征提取，直接运行聚类与分类实验。当前 `linear_probe.py` 仍会加载 CLIP 模型，因此运行原脚本进行分类时仍需安装 CLIP 并具备相应模型权重；独立实现的缓存评价程序可不加载模型。数据集、模型权重及大型特征缓存不直接提交 GitHub。
 
-后续改进实验应保留原始基线数据，使用相同的评价流程与随机种子，并另行保存改进实验结果。
+V8.1 评测记录独立保存。
 
 ## Cards 数据集补充复现
 

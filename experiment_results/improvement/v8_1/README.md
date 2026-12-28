@@ -1,52 +1,36 @@
-# V8.1 正式结果目录
+# V8.1 正式实验与表图复现
 
-本目录存放 V8.1 统一评测协议的正式实验结果、汇总表与图。V8.0 结果在 `../experiments/` 归档，未被覆盖。
+六个条件各有 4,060 条有效记录，合计 24,360 条。每个条件的 `runs.csv` 保存逐种子记录，`meta.json` 保存协议、版本和摘要。五张图及十张表分别位于 `figures/` 和 `summary/`。详见[实验分析](../../../docs/member4/results_zh.md)与[图注](../../../docs/member4/figure_notes.md)。
 
-## 目录
+## 从现有记录重建表图
 
-```
-v8_1/
-├── clevr4/{color,shape,texture,count}/{runs.csv,meta.json}
-├── cards/{number,suits}/{runs.csv,meta.json}
-├── scripts/summarize_v81.py     10 张汇总表
-├── scripts/figures_v81.py       5 张图（300 dpi，英文标注）
-├── summary/                     汇总表输出（t01–t10）
-├── figures/                     图输出
-└── *.log                        各条件运行日志
+两个脚本均按脚本文件的父目录定位实验根目录。直接运行仓库内的脚本会向正式结果目录写入。以下命令在仓库根目录的 Windows CMD 执行，将记录和脚本复制到新的外部目录，保留仓库原件。请先确认目标目录不存在。需要 Python、NumPy 和 Matplotlib。
+
+```cmd
+set "V81_SRC=experiment_results\improvement\v8_1"
+set "V81_REPLAY=%USERPROFILE%\SBO_V81_tables_01"
+python -c "from pathlib import Path; import os,shutil; src=Path(os.environ['V81_SRC']); dst=Path(os.environ['V81_REPLAY']); dst.mkdir(parents=True,exist_ok=False); [shutil.copytree(src/n,dst/n) for n in ('clevr4','cards','scripts')]"
 ```
 
-每条件 4,060 条记录（29 臂 × 20 种子 × 7 条任务），六条件合计 24,360 条，`meta.json` 中 `complete=true`。
+复制成功后执行以下命令。若目录已存在，请更换目标名称并重新复制。
 
-## 复现
-
-环境：`D:\ai-class\venvs\crl\Scripts\python.exe`（Python 3.10、numpy 1.26、scikit-learn 1.5.2，支持 `n_init='auto'`）。
-
-```powershell
-cd "D:\ai-class\SBO-CRL\Clustering & Few-shot"
-$py = "D:\ai-class\venvs\crl\Scripts\python.exe"
-$out = "D:\ai-class\SBO-CRL\experiment_results\improvement\v8_1"
-
-& $py -u tools/run_v81_protocol.py --dataset clevr4 --criterion color   --data-dir data/clevr4 --out $out --suite all
-& $py -u tools/run_v81_protocol.py --dataset clevr4 --criterion shape   --data-dir data/clevr4 --out $out --suite all
-& $py -u tools/run_v81_protocol.py --dataset clevr4 --criterion texture --data-dir data/clevr4 --out $out --suite all
-& $py -u tools/run_v81_protocol.py --dataset clevr4 --criterion count   --data-dir data/clevr4 --out $out --suite all
-& $py -u tools/run_v81_protocol.py --dataset cards  --criterion number  --data-dir data/cards  --out $out --suite all
-& $py -u tools/run_v81_protocol.py --dataset cards  --criterion suits   --data-dir data/cards  --out $out --suite all
+```cmd
+python "%V81_REPLAY%\scripts\summarize_v81.py" && python "%V81_REPLAY%\scripts\figures_v81.py"
+python -c "from pathlib import Path; import os,csv; a=Path(os.environ['V81_SRC'])/'summary'; b=Path(os.environ['V81_REPLAY'])/'summary'; read=lambda p:list(csv.reader(p.open(encoding='utf-8-sig',newline=''))); files=sorted(a.glob('t*.csv')); diff=[p.name for p in files if read(p)!=read(b/p.name)]; print('Tables:',len(files),'Differences:',diff); raise SystemExit(len(files)!=10 or bool(diff))"
 ```
 
-汇总与绘图（在 `v8_1` 目录下）：
+预期打印 `Tables: 10 Differences: []`。字体和绘图库版本可能影响 PNG 渲染。此过程只复核统计和绘图，不重新拟合模型。
 
-```powershell
-cd "D:\ai-class\SBO-CRL\experiment_results\improvement\v8_1"
-& $py scripts\summarize_v81.py
-& $py scripts\figures_v81.py
+## 从特征重跑全套实验
+
+按[复现指南](../../../docs/reproduction.md)准备缓存和环境，执行[协议第 3 节](../../../research/V8_1_PROTOCOL.md)的 `--suite all` 命令。保留同一 CMD 窗口的 `RUN_ROOT` 变量，在六个条件全部完成后返回仓库根目录。以下命令将两个脚本复制到新结果旁边，再生成表图。
+
+```cmd
+python -c "import os,shutil; from pathlib import Path; dst=Path(os.environ['RUN_ROOT'])/'formal'; shutil.copytree('experiment_results/improvement/v8_1/scripts',dst/'scripts')"
+python "%RUN_ROOT%\formal\scripts\summarize_v81.py" && python "%RUN_ROOT%\formal\scripts\figures_v81.py"
 ```
 
-`run_v81_protocol.py` 拒绝写入已存在的条件目录，重跑前需另起输出根目录或移走旧目录。正式日志与记录保留在本地，用于追溯。
-
-## 运行耗时（本机，6 条件串行）
-
-color 约 2 分钟、shape 约 4 分钟、texture 约 2 分钟、count 约 2.5 分钟、number 约 2.5 分钟、suits 约 2.5 分钟，六条件合计约 16 分钟（8 线程）。
+汇总脚本需要全套实验臂。三种主方法的[独立复现记录](../../leader_acceptance/v8_1_acceptance/README.md)单独保存。正式评测入口将 PyTorch 与数值线程池各限制为一个线程。V8.0 的计时实验对应[历史协议](../../experiments/v8_report/README.md)，不能用于推断 V8.1 的端到端加速。
 
 ## 汇总口径
 

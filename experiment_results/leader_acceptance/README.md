@@ -1,5 +1,13 @@
 # Leader Independent Reproduction and Acceptance
 
+## V8.1 独立复现
+
+[复现记录与核验范围](v8_1_acceptance/README.md) · [运行命令](../../research/V8_1_PROTOCOL.md) · [正式统计](../improvement/v8_1/README.md)
+
+六条件主实验共 2,520 条记录，逐条匹配正式实验中的三种主方法。独立复现使用同一缓存和抽样方案，不参与汇总平均。V8.1 测试日志位于 `v8_1_acceptance/test_logs/`。
+
+下文第 1–8 节保留 V3 与 V8.0 的历史验收说明。20% 校准、80% 评测及三种子命令仅适用于 V8.0。
+
 ## 1. Purpose
 
 本目录保存项目组长（Member 1）对 SBO-CRL 改进算法开展的独立复现、回归测试及技术验收记录，用于验证算法实现的正确性、实验协议的一致性及研究结果的可复现性。
