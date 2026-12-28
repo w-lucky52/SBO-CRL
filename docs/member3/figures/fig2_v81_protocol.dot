@@ -1,0 +1,53 @@
+digraph V81 {
+  graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans",
+         pad=0.22, nodesep=0.26, ranksep=0.37, dpi=280];
+  node [shape=box, style="rounded,filled", fillcolor="#F5F7F9", color="#CAD5DE",
+        fontname="DejaVu Sans", fontcolor="#1F3447", fontsize=11,
+        margin="0.18,0.12", penwidth=1.1, width=3.05];
+  edge [color="#72899A", penwidth=1.2, arrowsize=0.65];
+
+  subgraph cluster_full {
+    label="Clustering"; labelloc=t; labeljust=c; fontsize=15;
+    fontname="DejaVu Sans Bold"; fontcolor="#275B78"; color="#CAD5DE"; style=rounded; margin=14;
+    cf [label="All image features\nFull dataset", fillcolor="#E8F0F5"];
+    cfit [label="Fit representation parameters\nAll unlabeled features", fillcolor="#D9F0EB", color="#97C8BB"];
+    ctr [label="Transform all samples\nwith the fitted representation"];
+    ce [label="K-means: known class count\n20 seeds, n_init = auto", fillcolor="#E8F0F5"];
+    cscore [label="Evaluate all labels\nNMI / ACC / ARI / FM", fillcolor="#F7F2E8", color="#DECDAA"];
+    cf -> cfit -> ctr -> ce -> cscore;
+  }
+  subgraph cluster_trans {
+    label="Few-shot: transductive"; labelloc=t; labeljust=c; fontsize=15;
+    fontname="DejaVu Sans Bold"; fontcolor="#275B78"; color="#CAD5DE"; style=rounded; margin=14;
+    tf [label="Shared per-class split\n1 / 5 / 10 train; rest test", fillcolor="#E8F0F5"];
+    tfit [label="Fit representation parameters\nTrain + unlabeled test features", fillcolor="#D9F0EB", color="#97C8BB"];
+    ttr [label="Transform train and test\nwith the fitted representation"];
+    te [label="Logistic regression\nTrain features + train labels", fillcolor="#E8F0F5"];
+    tscore [label="Evaluate held-out test labels\nACC, 20 seeds per shot", fillcolor="#F7F2E8", color="#DECDAA"];
+    tf -> tfit -> ttr -> te -> tscore;
+  }
+  subgraph cluster_ind {
+    label="Few-shot: inductive"; labelloc=t; labeljust=c; fontsize=15;
+    fontname="DejaVu Sans Bold"; fontcolor="#275B78"; color="#CAD5DE"; style=rounded; margin=14;
+    inf [label="Same per-class split\n1 / 5 / 10 train; rest test", fillcolor="#E8F0F5"];
+    ifit [label="Refit representation parameters\nTraining features only", fillcolor="#D9F0EB", color="#97C8BB"];
+    itr [label="Transform train and test\nwith the training-fitted representation"];
+    ie [label="Logistic regression\nTrain features + train labels", fillcolor="#E8F0F5"];
+    iscore [label="Evaluate held-out test labels\nACC, 20 seeds per shot", fillcolor="#F7F2E8", color="#DECDAA"];
+    inf -> ifit -> itr -> ie -> iscore;
+  }
+
+  // Explicit headings remain visible when equal-rank constraints break clusters.
+  hc [shape=plain, label="Clustering: full pool", fontname="DejaVu Sans Bold", fontsize=15, fontcolor="#275B78"];
+  ht [shape=plain, label="Few-shot: transductive", fontname="DejaVu Sans Bold", fontsize=15, fontcolor="#275B78"];
+  hi [shape=plain, label="Few-shot: inductive", fontname="DejaVu Sans Bold", fontsize=15, fontcolor="#275B78"];
+  {rank=same; hc; ht; hi;}
+  hc -> cf [style=invis];
+  ht -> tf [style=invis];
+  hi -> inf [style=invis];
+  {rank=same; cf; tf; inf;}
+  {rank=same; cfit; tfit; ifit;}
+  {rank=same; ctr; ttr; itr;}
+  {rank=same; ce; te; ie;}
+  {rank=same; cscore; tscore; iscore;}
+}
