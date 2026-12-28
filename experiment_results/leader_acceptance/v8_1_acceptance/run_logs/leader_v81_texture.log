@@ -1,0 +1,8 @@
+texture 60 records
+texture 120 records
+texture 180 records
+texture 240 records
+texture 300 records
+texture 360 records
+texture 420 records
+texture {'ok': 420}
