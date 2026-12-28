@@ -14,12 +14,12 @@
 
 **Figure 3.** Ablation increments over the full-width, uncalibrated matched baseline (matched_full). Dots are dataset means across criteria; thin vertical bars show the spread over criteria, not confidence intervals. Top: clustering NMI; bottom: transductive few-shot ACC. Synthesis arms use the same k as the full SBO-CRL. Per-criterion values are in `tables/t06_ablation_increment.csv`.
 
-**图 4（fig4_v81_controls.png）**：同维度随机对照。柱高为 SBO-CRL 减去对照的聚类 NMI 差值（百分点），5 个选择种子先在每个评测种子内平均，再对 20 个评测种子取均值。PCA 对照使用与合成相同的 rank。纹理（texture）上随机文本基 + 白化高于本方法，属负结果，正文已披露。
+**图 4（fig4_v81_controls.png）**：同维度随机基与 PCA 对照。柱高为 SBO-CRL 减去对照的聚类 NMI 差值（百分点）。随机对照的 5 个选择种子先在每个评测种子内平均，再对 20 个评测种子取均值。PCA 对照使用与合成相同的 rank。纹理（texture）上随机文本基 + 白化高于本方法，属负结果，正文已披露。
 
-**Figure 4.** Same-rank random controls. Bars show SBO-CRL minus control in clustering NMI (percentage points); the five selection seeds are averaged inside each evaluation seed before averaging over the 20 seeds. The PCA control uses the same rank as the synthesis. On texture, the random-text basis with whitening exceeds the method; this negative result is reported in the text.
+**Figure 4.** Same-rank random and PCA controls. Bars show SBO-CRL minus control in clustering NMI (percentage points); for random controls, the five selection seeds are averaged inside each evaluation seed before averaging over the 20 seeds. The PCA control uses the same rank as the synthesis. On texture, the random-text basis with whitening exceeds the method; this negative result is reported in the text.
 
-**图 5（fig5_v81_dimensions.png）**：完整数据集拟合下的实际合成维度。条形长度为保留宽度占文本基宽度 M 的比例，标注为 M→k 与压缩率。k 由拟合池的双中心化图文响应残差能量（阈值 0.97）确定，其中含一个由 M 构造的固定均值锚方向，因此随拟合池变化；本轮全池值为 25/43/33/21/14/17，与 V8.0 报告值相同，是残差能量分布在这两个拟合池下落在同一处的结果，归纳式则随 shot 与种子改变。
+**图 5（fig5_v81_dimensions.png）**：完整数据集拟合下的实际合成维度。条形长度为保留宽度占文本基宽度 M 的比例，标注为 M→k 与压缩率。k 由拟合池的双中心化图文响应残差能量（阈值 0.97）确定，其中含一个由 M 构造的固定均值锚方向，因此随拟合池变化；本轮全池值为 25/43/33/21/14/17，与 V8.0 报告值相同，说明两个拟合池达到阈值所需的残差方向数恰好相同，归纳式则随 shot 与种子改变。
 
-**Figure 5.** Actual synthesis rank under full-pool fitting. Bar length is the retained share of the text-basis width M; labels give M→k and the compression rate. k is set by the double-centered image-text response residual energy of the fitting pool (threshold 0.97) and includes one fixed mean-anchor direction built from M, so it follows the fitting pool; the full-pool values here (25/43/33/21/14/17) coincide with those reported in V8.0 because the residual energy distribution lands at the same point under both pools, while inductive mode varies with shot and seed.
+**Figure 5.** Actual synthesis rank under full-pool fitting. Bar length is the retained share of the text-basis width M; labels give M→k and the compression rate. k is set by the double-centered image-text response residual energy of the fitting pool (threshold 0.97) and includes one fixed mean-anchor direction built from M, so it follows the fitting pool; the full-pool values here (25/43/33/21/14/17) coincide with those reported in V8.0 because both pools reach the threshold with the same number of residual directions, while inductive mode varies with shot and seed.
 
 补充：归纳式 rank 随 shot 变化（如 Cards suits 1-shot 4–5、5-shot 10–13、10-shot 12–14），未单独作图，数值见 `tables/t08_dimensions.csv`。V8.0 的旧图与旧数值已归档，不与本组图混用。
