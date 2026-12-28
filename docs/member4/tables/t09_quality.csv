@@ -1,0 +1,7 @@
+dataset,criterion,rows,ok,split_error,representation_error,downstream_error,rows_with_warning,feature_dtype,text_dtype
+CLEVR4,color,4060,4060,0,0,0,0,float16,float16
+CLEVR4,shape,4060,4060,0,0,0,0,float16,float16
+CLEVR4,texture,4060,4060,0,0,0,0,float16,float16
+CLEVR4,count,4060,4060,0,0,0,0,float16,float16
+Cards,number,4060,4060,0,0,0,26,float16,float16
+Cards,suits,4060,4060,0,0,0,0,float16,float16
